@@ -1,0 +1,156 @@
+<ion-content
+  [fullscreen]="true"
+  class="login-content"
+>
+  <main class="login-page">
+    <!-- Luces decorativas del fondo -->
+
+    <div
+      class="login-page__glow login-page__glow--top"
+      aria-hidden="true"
+    ></div>
+
+    <div
+      class="login-page__glow login-page__glow--left"
+      aria-hidden="true"
+    ></div>
+
+    <div class="login-page__container">
+      <!-- Logo y bienvenida -->
+
+      <header class="login-brand">
+        <img
+          class="login-brand__logo"
+          src="assets/images/heliband-logo-stacked.png"
+          alt="HeliBand"
+        />
+
+        <div class="login-brand__welcome">
+          <h1 class="login-brand__title">
+            ¡Bienvenido/a!
+          </h1>
+
+          <p class="login-brand__subtitle">
+            Inicia sesión para consultar tu exposición UV,
+            registrar tu protector y mantener tu HeliBand sincronizada.
+          </p>
+        </div>
+      </header>
+
+      <!-- Formulario -->
+
+      <form
+        #loginForm="ngForm"
+        class="login-form"
+        novalidate
+        (ngSubmit)="submitLogin(loginForm)"
+      >
+        <div class="login-form__fields">
+          <app-heli-input
+            label="Correo electrónico"
+            name="email"
+            type="email"
+            placeholder="correo@ejemplo.com"
+            leadingIcon="mail-outline"
+            autocomplete="email"
+            inputMode="email"
+            [errorMessage]="emailError"
+            [(ngModel)]="email"
+            (ngModelChange)="clearEmailError()"
+          ></app-heli-input>
+
+          <app-heli-input
+            label="Contraseña"
+            name="password"
+            type="password"
+            placeholder="Ingresa tu contraseña"
+            leadingIcon="lock-closed-outline"
+            autocomplete="current-password"
+            [errorMessage]="passwordError"
+            [(ngModel)]="password"
+            (ngModelChange)="clearPasswordError()"
+          ></app-heli-input>
+        </div>
+
+        <div class="login-form__forgot">
+          <a
+            class="login-form__forgot-link"
+            routerLink="/forgot-password"
+          >
+            ¿Olvidaste tu contraseña?
+          </a>
+        </div>
+
+        @if (generalError) {
+          <div
+            class="login-error"
+            role="alert"
+          >
+            <span
+              class="login-error__indicator"
+              aria-hidden="true"
+            ></span>
+
+            <p class="login-error__text">
+              {{ generalError }}
+            </p>
+          </div>
+        }
+
+        <app-heli-button
+          type="submit"
+          loadingText="Iniciando sesión..."
+          [loading]="isLoading"
+          [disabled]="isLoading"
+        >
+          <ion-icon
+            button-icon-start
+            name="sunny-outline"
+            aria-hidden="true"
+          ></ion-icon>
+
+          Iniciar sesión
+        </app-heli-button>
+      </form>
+
+      <!-- Separador -->
+
+      <div
+        class="login-divider"
+        aria-hidden="true"
+      >
+        <span class="login-divider__line"></span>
+        <span class="login-divider__text">o</span>
+        <span class="login-divider__line"></span>
+      </div>
+
+      <!-- Registro -->
+
+      <div class="login-register">
+        <span class="login-register__text">
+          ¿No tienes cuenta?
+        </span>
+
+        <a
+          class="login-register__link"
+          routerLink="/register"
+        >
+          Crear cuenta
+        </a>
+      </div>
+    </div>
+
+    <!-- Decoración inferior -->
+
+    <div
+      class="login-decoration"
+      aria-hidden="true"
+    >
+      <img
+        class="login-decoration__image"
+        src="assets/images/heliband-symbol.png"
+        alt=""
+      />
+    </div>
+  </main>
+</ion-content>

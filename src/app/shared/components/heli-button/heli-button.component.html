@@ -1,0 +1,38 @@
+<button
+  class="heli-button"
+  [class.heli-button--primary]="variant() === 'primary'"
+  [class.heli-button--secondary]="variant() === 'secondary'"
+  [class.heli-button--teal]="variant() === 'teal'"
+  [class.heli-button--neutral]="variant() === 'neutral'"
+  [class.heli-button--ghost]="variant() === 'ghost'"
+  [class.heli-button--danger]="variant() === 'danger'"
+  [class.heli-button--small]="small()"
+  [class.heli-button--fit]="!fullWidth()"
+  [type]="type()"
+  [disabled]="isDisabled"
+  [attr.aria-label]="ariaLabel()"
+  [attr.aria-busy]="loading()"
+>
+  @if (loading()) {
+    <span
+      class="heli-button__spinner"
+      aria-hidden="true"
+    ></span>
+
+    <span class="heli-button__label">
+      {{ loadingText() }}
+    </span>
+  } @else {
+    <span class="heli-button__icon">
+      <ng-content select="[button-icon-start]"></ng-content>
+    </span>
+
+    <span class="heli-button__label">
+      <ng-content></ng-content>
+    </span>
+
+    <span class="heli-button__icon">
+      <ng-content select="[button-icon-end]"></ng-content>
+    </span>
+  }
+</button>

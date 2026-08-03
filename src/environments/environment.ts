@@ -3,8 +3,18 @@
 // The list of file replacements can be found in `angular.json`.
 
 export const environment = {
-  production: false
-};
+  production: false,
+
+  firebase: {
+    apiKey: "AIzaSyBOhkuNpPC6uKcmS43itJqoG0ZhfAhvOQw",
+    authDomain: "heliband.firebaseapp.com",
+    projectId: "heliband",
+    storageBucket: "heliband.firebasestorage.app",
+    messagingSenderId: "464309203539",
+    appId: "1:464309203539:web:c77c8ac0914ee0f864cca6",
+    measurementId: "G-FBZSXJTFFC",
+    },
+  };
 
 /*
  * For easier debugging in development mode, you can import the following file

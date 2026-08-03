@@ -1,0 +1,20 @@
+<section
+  class="heli-card"
+  [class.heli-card--compact]="variant() === 'compact'"
+  [class.heli-card--small]="variant() === 'small'"
+  [class.heli-card--gradient]="variant() === 'gradient'"
+  [class.heli-card--elevated]="elevated()"
+  [class.heli-card--interactive]="interactive()"
+>
+  @if (interactive()) {
+    <button
+      class="heli-card__interaction-layer"
+      type="button"
+      aria-label="Abrir contenido"
+    ></button>
+  }
+
+  <div class="heli-card__inner">
+    <ng-content></ng-content>
+  </div>
+</section>

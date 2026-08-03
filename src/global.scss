@@ -1,37 +1,257 @@
-/*
- * App Global CSS
- * ----------------------------------------------------------------------------
- * Put style rules here that you want to apply globally. These styles are for
- * the entire app and not just one component. Additionally, this file can be
- * used as an entry point to import other CSS/Sass files to be included in the
- * output CSS.
- * For more information on global stylesheets, visit the documentation:
- * https://ionicframework.com/docs/layout/global-stylesheets
- */
+/* =========================================================
+   SISTEMA VISUAL HELIBAND
+========================================================= */
 
-/* Core CSS required for Ionic components to work properly */
-@import "@ionic/angular/css/core.css";
+@use './theme/typography';
+@use './theme/components';
+@use './theme/utilities';
 
-/* Basic CSS for apps built with Ionic */
-@import "@ionic/angular/css/normalize.css";
-@import "@ionic/angular/css/structure.css";
-@import "@ionic/angular/css/typography.css";
-@import "@ionic/angular/css/display.css";
+/* =========================================================
+   IONIC CORE
+========================================================= */
 
-/* Optional CSS utils that can be commented out */
-@import "@ionic/angular/css/padding.css";
-@import "@ionic/angular/css/float-elements.css";
-@import "@ionic/angular/css/text-alignment.css";
-@import "@ionic/angular/css/text-transformation.css";
-@import "@ionic/angular/css/flex-utils.css";
+@import '@ionic/angular/css/core.css';
 
-/**
- * Ionic Dark Mode
- * -----------------------------------------------------
- * For more info, please see:
- * https://ionicframework.com/docs/theming/dark-mode
- */
+/* =========================================================
+   CSS BÁSICO DE IONIC
+========================================================= */
 
-/* @import "@ionic/angular/css/palettes/dark.always.css"; */
-/* @import "@ionic/angular/css/palettes/dark.class.css"; */
-@import '@ionic/angular/css/palettes/dark.system.css';
+@import '@ionic/angular/css/normalize.css';
+@import '@ionic/angular/css/structure.css';
+@import '@ionic/angular/css/typography.css';
+@import '@ionic/angular/css/display.css';
+
+/* =========================================================
+   UTILIDADES OPCIONALES DE IONIC
+========================================================= */
+
+@import '@ionic/angular/css/padding.css';
+@import '@ionic/angular/css/float-elements.css';
+@import '@ionic/angular/css/text-alignment.css';
+@import '@ionic/angular/css/text-transformation.css';
+@import '@ionic/angular/css/flex-utils.css';
+
+/* =========================================================
+   TIPOGRAFÍAS LOCALES
+========================================================= */
+
+@import '@fontsource/inter/400.css';
+@import '@fontsource/inter/500.css';
+@import '@fontsource/inter/600.css';
+@import '@fontsource/inter/700.css';
+
+@import '@fontsource/sora/500.css';
+@import '@fontsource/sora/600.css';
+@import '@fontsource/sora/700.css';
+
+/* =========================================================
+   BASE GLOBAL
+========================================================= */
+
+html,
+body {
+  width: 100%;
+  min-height: 100%;
+
+  margin: 0;
+  padding: 0;
+
+  color: var(--heli-text-primary);
+  background: var(--heli-background);
+
+  font-family: var(--heli-font-body);
+  font-size: 16px;
+  line-height: 1.5;
+
+  overscroll-behavior: none;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+ion-app {
+  color: var(--heli-text-primary);
+  background: var(--heli-background);
+}
+
+ion-content {
+  --background: var(--heli-background);
+  --color: var(--heli-text-primary);
+}
+
+ion-content::part(scroll) {
+  scrollbar-width: none;
+}
+
+ion-content::part(scroll)::-webkit-scrollbar {
+  display: none;
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+img,
+svg {
+  display: block;
+  max-width: 100%;
+}
+
+a {
+  color: inherit;
+}
+
+/* =========================================================
+   ACCESIBILIDAD
+========================================================= */
+
+:focus-visible {
+  outline: 3px solid rgba(0, 180, 200, 0.22);
+  outline-offset: 3px;
+}
+
+/* =========================================================
+   TOOLBAR
+========================================================= */
+
+ion-header {
+  box-shadow: none;
+}
+
+ion-toolbar {
+  --background: transparent;
+  --color: var(--heli-text-primary);
+  --border-color: transparent;
+
+  box-shadow: none;
+}
+
+ion-title {
+  color: var(--heli-text-primary);
+
+  font-family: var(--heli-font-display);
+  font-weight: 700;
+}
+
+/* =========================================================
+   TABS DE HELIBAND
+========================================================= */
+
+ion-tab-bar.heli-tabs {
+  --background: rgba(255, 255, 255, 0.94);
+  --border: 0;
+
+  min-height: var(--heli-bottom-nav-height);
+
+  padding:
+    6px
+    8px
+    calc(env(safe-area-inset-bottom) + 6px);
+
+  border-top: 1px solid var(--heli-border-light);
+
+  box-shadow:
+    0 -8px 24px rgba(13, 27, 42, 0.06);
+
+  backdrop-filter: blur(18px);
+}
+
+body.heli-dark ion-tab-bar.heli-tabs {
+  --background: rgba(18, 32, 51, 0.94);
+}
+
+ion-tab-bar.heli-tabs ion-tab-button {
+  --color: var(--heli-text-muted);
+  --color-selected: var(--heli-teal-700);
+  --background: transparent;
+  --background-focused: transparent;
+  --ripple-color: rgba(0, 180, 200, 0.08);
+
+  position: relative;
+
+  font-family: var(--heli-font-body);
+  font-size: 10px;
+  font-weight: 600;
+}
+
+ion-tab-bar.heli-tabs ion-tab-button ion-icon {
+  width: 23px;
+  height: 23px;
+
+  margin-bottom: 3px;
+}
+
+ion-tab-bar.heli-tabs ion-tab-button.tab-selected::before {
+  content: '';
+
+  position: absolute;
+  top: 0;
+  left: 50%;
+
+  width: 28px;
+  height: 3px;
+
+  background: var(--heli-teal-500);
+  border-radius: var(--heli-radius-round);
+
+  transform: translateX(-50%);
+}
+
+/* =========================================================
+   ALERTAS DE IONIC
+========================================================= */
+
+ion-alert {
+  --background: var(--heli-surface);
+  --backdrop-opacity: 0.5;
+}
+
+.alert-wrapper {
+  border-radius: var(--heli-radius-xl) !important;
+
+  box-shadow: var(--heli-shadow-lg) !important;
+}
+
+.alert-title {
+  color: var(--heli-text-primary) !important;
+
+  font-family: var(--heli-font-display) !important;
+  font-weight: 700 !important;
+}
+
+.alert-message {
+  color: var(--heli-text-secondary) !important;
+}
+
+.alert-button {
+  color: var(--heli-teal-700) !important;
+
+  font-weight: 700 !important;
+}
+
+/* =========================================================
+   SPINNER
+========================================================= */
+
+ion-spinner {
+  color: var(--heli-teal-500);
+}
+
+/* =========================================================
+   SELECCIÓN DE TEXTO
+========================================================= */
+
+::selection {
+  color: var(--heli-navy-900);
+  background: rgba(0, 180, 200, 0.22);
+}

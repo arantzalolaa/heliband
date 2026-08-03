@@ -1,2 +1,349 @@
-// For information on how to create your own theme, please refer to:
-// https://ionicframework.com/docs/theming/
+/* =========================================================
+   HELIBAND — VARIABLES GLOBALES
+========================================================= */
+
+:root {
+  /* =======================================================
+     COLORES DE MARCA
+  ======================================================= */
+
+  --heli-navy-950: #071526;
+  --heli-navy-900: #0d1b2a;
+  --heli-navy-800: #162b44;
+  --heli-navy-700: #29425f;
+  --heli-navy-600: #3e5874;
+
+  --heli-teal-700: #007f91;
+  --heli-teal-600: #009bad;
+  --heli-teal-500: #00b4c8;
+  --heli-teal-400: #3cc6d5;
+  --heli-teal-100: #dff7fa;
+  --heli-teal-50: #f0fbfc;
+
+  --heli-coral-700: #d94831;
+  --heli-coral-600: #ef5a40;
+  --heli-coral-500: #ff6a4d;
+  --heli-coral-400: #ff826b;
+  --heli-coral-100: #ffe3dc;
+  --heli-coral-50: #fff3ef;
+
+  --heli-yellow-500: #ffd166;
+  --heli-orange-500: #ff9f1c;
+  --heli-pink-500: #ff4d9d;
+  --heli-purple-500: #a855f7;
+  --heli-blue-500: #4aa3ff;
+
+  /* =======================================================
+     SUPERFICIES
+  ======================================================= */
+
+  --heli-background: #fffaf5;
+  --heli-background-secondary: #fff6ed;
+
+  --heli-surface: #ffffff;
+  --heli-surface-soft: #fffdfb;
+  --heli-surface-muted: #f7f8fa;
+
+  --heli-overlay: rgba(7, 21, 38, 0.5);
+
+  /* =======================================================
+     TEXTO
+  ======================================================= */
+
+  --heli-text-primary: #0d1b2a;
+  --heli-text-secondary: #526174;
+  --heli-text-muted: #8995a5;
+  --heli-text-disabled: #b7c0ca;
+  --heli-text-inverse: #ffffff;
+
+  /* =======================================================
+     BORDES
+  ======================================================= */
+
+  --heli-border-light: #edf0f4;
+  --heli-border-medium: #dce2e8;
+  --heli-border-strong: #c8d0da;
+  --heli-border-focus: #00b4c8;
+
+  /* =======================================================
+     COLORES DE ÍNDICE UV
+  ======================================================= */
+
+  --heli-uv-low: #22c55e;
+  --heli-uv-low-dark: #15803d;
+  --heli-uv-low-soft: #eafbed;
+
+  --heli-uv-moderate: #facc15;
+  --heli-uv-moderate-dark: #a16207;
+  --heli-uv-moderate-soft: #fff9d9;
+
+  --heli-uv-high: #fb923c;
+  --heli-uv-high-dark: #c2410c;
+  --heli-uv-high-soft: #fff0e5;
+
+  --heli-uv-very-high: #ef4444;
+  --heli-uv-very-high-dark: #b91c1c;
+  --heli-uv-very-high-soft: #feecec;
+
+  --heli-uv-extreme: #d946ef;
+  --heli-uv-extreme-dark: #a21caf;
+  --heli-uv-extreme-soft: #fae8ff;
+
+  /* =======================================================
+     ESTADOS GENERALES
+  ======================================================= */
+
+  --heli-success: #22c55e;
+  --heli-success-dark: #15803d;
+  --heli-success-soft: #ecfdf3;
+
+  --heli-warning: #f59e0b;
+  --heli-warning-dark: #a16207;
+  --heli-warning-soft: #fff8e6;
+
+  --heli-danger: #ef4444;
+  --heli-danger-dark: #b91c1c;
+  --heli-danger-soft: #fff0f0;
+
+  --heli-info: #3b82f6;
+  --heli-info-dark: #1d4ed8;
+  --heli-info-soft: #eff6ff;
+
+  /* =======================================================
+     GRADIENTES
+  ======================================================= */
+
+  --heli-gradient-primary:
+    linear-gradient(
+      135deg,
+      #ff7a45 0%,
+      #ff5f4f 48%,
+      #ff4d83 100%
+    );
+
+  --heli-gradient-teal:
+    linear-gradient(
+      135deg,
+      #009bad 0%,
+      #00b4c8 100%
+    );
+
+  --heli-gradient-rainbow:
+    linear-gradient(
+      90deg,
+      #ffd166 0%,
+      #ff9f1c 16%,
+      #ff6a4d 33%,
+      #ff4d9d 51%,
+      #a855f7 69%,
+      #4aa3ff 84%,
+      #00b4c8 100%
+    );
+
+  --heli-gradient-soft:
+    linear-gradient(
+      145deg,
+      #fff8f1 0%,
+      #ffffff 55%,
+      #f0fbfc 100%
+    );
+
+  --heli-gradient-page:
+    radial-gradient(
+      circle at top right,
+      rgba(255, 106, 77, 0.08),
+      transparent 270px
+    ),
+    radial-gradient(
+      circle at bottom left,
+      rgba(0, 180, 200, 0.06),
+      transparent 300px
+    ),
+    var(--heli-background);
+
+  /* =======================================================
+     TIPOGRAFÍA
+  ======================================================= */
+
+  --heli-font-display: 'Sora', sans-serif;
+  --heli-font-body: 'Inter', sans-serif;
+
+  --heli-font-size-2xs: 10px;
+  --heli-font-size-xs: 12px;
+  --heli-font-size-sm: 13px;
+  --heli-font-size-md: 15px;
+  --heli-font-size-lg: 17px;
+  --heli-font-size-xl: 20px;
+  --heli-font-size-2xl: 24px;
+  --heli-font-size-3xl: 28px;
+  --heli-font-size-4xl: 34px;
+
+  /* =======================================================
+     ESPACIADO
+  ======================================================= */
+
+  --heli-space-1: 4px;
+  --heli-space-2: 8px;
+  --heli-space-3: 12px;
+  --heli-space-4: 16px;
+  --heli-space-5: 20px;
+  --heli-space-6: 24px;
+  --heli-space-7: 28px;
+  --heli-space-8: 32px;
+  --heli-space-9: 36px;
+  --heli-space-10: 40px;
+  --heli-space-12: 48px;
+  --heli-space-16: 64px;
+
+  /* =======================================================
+     REDONDEADOS
+  ======================================================= */
+
+  --heli-radius-xs: 8px;
+  --heli-radius-sm: 12px;
+  --heli-radius-md: 16px;
+  --heli-radius-lg: 20px;
+  --heli-radius-xl: 24px;
+  --heli-radius-2xl: 28px;
+  --heli-radius-3xl: 34px;
+  --heli-radius-round: 999px;
+
+  /* =======================================================
+     SOMBRAS
+  ======================================================= */
+
+  --heli-shadow-xs:
+    0 2px 8px rgba(13, 27, 42, 0.04);
+
+  --heli-shadow-sm:
+    0 5px 16px rgba(13, 27, 42, 0.06);
+
+  --heli-shadow-md:
+    0 10px 28px rgba(13, 27, 42, 0.08);
+
+  --heli-shadow-lg:
+    0 16px 42px rgba(13, 27, 42, 0.11);
+
+  --heli-shadow-coral:
+    0 10px 24px rgba(255, 106, 77, 0.23);
+
+  --heli-shadow-teal:
+    0 10px 24px rgba(0, 180, 200, 0.2);
+
+  /* =======================================================
+     TRANSICIONES
+  ======================================================= */
+
+  --heli-transition-fast: 140ms ease;
+  --heli-transition-normal: 220ms ease;
+  --heli-transition-slow: 320ms ease;
+
+  /* =======================================================
+     LAYOUT
+  ======================================================= */
+
+  --heli-page-padding: 20px;
+  --heli-content-max-width: 640px;
+  --heli-bottom-nav-height: 72px;
+  --heli-header-height: 64px;
+
+  /* =======================================================
+     VARIABLES DE IONIC
+  ======================================================= */
+
+  --ion-background-color: var(--heli-background);
+  --ion-text-color: var(--heli-text-primary);
+
+  --ion-color-primary: var(--heli-coral-500);
+  --ion-color-primary-rgb: 255, 106, 77;
+  --ion-color-primary-contrast: #ffffff;
+  --ion-color-primary-contrast-rgb: 255, 255, 255;
+  --ion-color-primary-shade: #e05d44;
+  --ion-color-primary-tint: #ff7960;
+
+  --ion-color-secondary: var(--heli-teal-500);
+  --ion-color-secondary-rgb: 0, 180, 200;
+  --ion-color-secondary-contrast: #ffffff;
+  --ion-color-secondary-contrast-rgb: 255, 255, 255;
+  --ion-color-secondary-shade: #009eb0;
+  --ion-color-secondary-tint: #1abccb;
+
+  --ion-font-family: var(--heli-font-body);
+}
+
+/* =========================================================
+   MODO OSCURO
+========================================================= */
+
+body.heli-dark {
+  --heli-background: #081320;
+  --heli-background-secondary: #0d1a29;
+
+  --heli-surface: #122033;
+  --heli-surface-soft: #16263b;
+  --heli-surface-muted: #1b2b40;
+
+  --heli-text-primary: #f4f7fb;
+  --heli-text-secondary: #c0cad7;
+  --heli-text-muted: #8693a5;
+  --heli-text-disabled: #59677a;
+
+  --heli-border-light: #223248;
+  --heli-border-medium: #30445e;
+  --heli-border-strong: #3a506b;
+
+  --heli-overlay: rgba(0, 0, 0, 0.72);
+
+  --heli-teal-50: #102e34;
+  --heli-teal-100: #153d45;
+
+  --heli-coral-50: #321d1a;
+  --heli-coral-100: #48241f;
+
+  --heli-success-soft: #123022;
+  --heli-warning-soft: #38290f;
+  --heli-danger-soft: #381819;
+  --heli-info-soft: #142846;
+
+  --heli-uv-low-soft: #123022;
+  --heli-uv-moderate-soft: #382f10;
+  --heli-uv-high-soft: #3c2416;
+  --heli-uv-very-high-soft: #3a191a;
+  --heli-uv-extreme-soft: #34183b;
+
+  --heli-shadow-xs:
+    0 2px 8px rgba(0, 0, 0, 0.15);
+
+  --heli-shadow-sm:
+    0 6px 18px rgba(0, 0, 0, 0.22);
+
+  --heli-shadow-md:
+    0 12px 30px rgba(0, 0, 0, 0.28);
+
+  --heli-shadow-lg:
+    0 18px 46px rgba(0, 0, 0, 0.34);
+
+  --heli-gradient-soft:
+    linear-gradient(
+      145deg,
+      #17273a 0%,
+      #122033 55%,
+      #10262e 100%
+    );
+
+  --heli-gradient-page:
+    radial-gradient(
+      circle at top right,
+      rgba(255, 106, 77, 0.08),
+      transparent 270px
+    ),
+    radial-gradient(
+      circle at bottom left,
+      rgba(0, 180, 200, 0.07),
+      transparent 300px
+    ),
+    var(--heli-background);
+
+  --ion-background-color: var(--heli-background);
+  --ion-text-color: var(--heli-text-primary);
+}

@@ -1,0 +1,14 @@
+:host {
+  display: block;
+  width: 100%;
+}
+
+.heli-input-action ion-icon {
+  width: 20px;
+  height: 20px;
+}
+
+.heli-input-action:active {
+  color: var(--heli-teal-700);
+  background: var(--heli-teal-50);
+}

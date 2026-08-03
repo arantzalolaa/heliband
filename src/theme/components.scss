@@ -1,0 +1,1166 @@
+/* =========================================================
+   HELIBAND — COMPONENTES GLOBALES
+========================================================= */
+
+/* =======================================================
+   PÁGINA
+======================================================= */
+
+.heli-page {
+  min-height: 100%;
+
+  padding:
+    calc(env(safe-area-inset-top) + var(--heli-space-4))
+    var(--heli-page-padding)
+    calc(
+      var(--heli-bottom-nav-height) +
+      env(safe-area-inset-bottom) +
+      var(--heli-space-6)
+    );
+
+  background: var(--heli-gradient-page);
+}
+
+.heli-page--without-tabs {
+  padding-bottom:
+    calc(env(safe-area-inset-bottom) + var(--heli-space-8));
+}
+
+.heli-page--centered {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.heli-page__content {
+  width: 100%;
+  max-width: var(--heli-content-max-width);
+  margin: 0 auto;
+}
+
+.heli-section {
+  margin-bottom: var(--heli-space-6);
+}
+
+/* =======================================================
+   ENCABEZADO
+======================================================= */
+
+.heli-page-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--heli-space-4);
+
+  margin-bottom: var(--heli-space-6);
+}
+
+.heli-page-header__text {
+  flex: 1;
+  min-width: 0;
+}
+
+.heli-page-header__title {
+  margin: 0;
+
+  color: var(--heli-text-primary);
+
+  font-family: var(--heli-font-display);
+  font-size: var(--heli-font-size-3xl);
+  font-weight: 700;
+  line-height: 1.2;
+  letter-spacing: -0.55px;
+}
+
+.heli-page-header__subtitle {
+  margin: var(--heli-space-1) 0 0;
+
+  color: var(--heli-text-secondary);
+
+  font-size: var(--heli-font-size-sm);
+  line-height: 1.45;
+}
+
+.heli-page-header__actions {
+  display: flex;
+  align-items: center;
+  gap: var(--heli-space-2);
+}
+
+/* =======================================================
+   TARJETAS
+======================================================= */
+
+.heli-card {
+  position: relative;
+  overflow: hidden;
+
+  padding: var(--heli-space-5);
+
+  background: var(--heli-surface);
+  border: 1px solid var(--heli-border-light);
+  border-radius: var(--heli-radius-xl);
+
+  box-shadow: var(--heli-shadow-sm);
+
+  transition:
+    transform var(--heli-transition-normal),
+    box-shadow var(--heli-transition-normal);
+}
+
+.heli-card--compact {
+  padding: var(--heli-space-4);
+  border-radius: var(--heli-radius-lg);
+}
+
+.heli-card--small {
+  padding: var(--heli-space-3);
+  border-radius: var(--heli-radius-md);
+}
+
+.heli-card--elevated {
+  box-shadow: var(--heli-shadow-md);
+}
+
+.heli-card--gradient {
+  background: var(--heli-gradient-soft);
+}
+
+.heli-card--interactive {
+  cursor: pointer;
+}
+
+.heli-card--interactive:active {
+  transform: scale(0.985);
+}
+
+.heli-card__header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--heli-space-3);
+
+  margin-bottom: var(--heli-space-4);
+}
+
+.heli-card__content {
+  display: flex;
+  flex-direction: column;
+  gap: var(--heli-space-3);
+}
+
+/* =======================================================
+   BOTONES
+======================================================= */
+
+.heli-button {
+  width: 100%;
+  min-height: 52px;
+
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--heli-space-2);
+
+  padding: 0 var(--heli-space-5);
+
+  border: 0;
+  border-radius: var(--heli-radius-md);
+
+  font-family: var(--heli-font-body);
+  font-size: var(--heli-font-size-md);
+  font-weight: 700;
+  line-height: 1;
+
+  cursor: pointer;
+
+  transition:
+    transform var(--heli-transition-fast),
+    opacity var(--heli-transition-fast),
+    box-shadow var(--heli-transition-fast);
+}
+
+.heli-button ion-icon {
+  width: 20px;
+  height: 20px;
+}
+
+.heli-button:active {
+  transform: scale(0.98);
+}
+
+.heli-button:disabled {
+  opacity: 0.45;
+  pointer-events: none;
+  box-shadow: none;
+}
+
+.heli-button--primary {
+  color: var(--heli-text-inverse);
+  background: var(--heli-gradient-primary);
+
+  box-shadow: var(--heli-shadow-coral);
+}
+
+.heli-button--secondary {
+  color: var(--heli-teal-700);
+  background: var(--heli-surface);
+
+  border: 1.5px solid var(--heli-teal-500);
+}
+
+.heli-button--teal {
+  color: var(--heli-text-inverse);
+  background: var(--heli-gradient-teal);
+
+  box-shadow: var(--heli-shadow-teal);
+}
+
+.heli-button--neutral {
+  color: var(--heli-text-primary);
+  background: var(--heli-surface-muted);
+
+  border: 1px solid var(--heli-border-light);
+}
+
+.heli-button--ghost {
+  width: auto;
+  min-height: 40px;
+
+  padding: 0 var(--heli-space-3);
+
+  color: var(--heli-teal-700);
+  background: transparent;
+}
+
+.heli-button--danger {
+  color: var(--heli-danger-dark);
+  background: var(--heli-danger-soft);
+
+  border: 1px solid rgba(239, 68, 68, 0.16);
+}
+
+.heli-button--small {
+  width: auto;
+  min-height: 40px;
+
+  padding: 0 var(--heli-space-4);
+
+  font-size: var(--heli-font-size-sm);
+}
+
+/* =======================================================
+   BOTÓN DE ICONO
+======================================================= */
+
+.heli-icon-button {
+  flex: 0 0 44px;
+
+  width: 44px;
+  height: 44px;
+
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  padding: 0;
+
+  color: var(--heli-text-primary);
+  background: var(--heli-surface);
+
+  border: 1px solid var(--heli-border-light);
+  border-radius: var(--heli-radius-md);
+
+  box-shadow: var(--heli-shadow-xs);
+
+  cursor: pointer;
+}
+
+.heli-icon-button ion-icon {
+  width: 22px;
+  height: 22px;
+}
+
+.heli-icon-button:active {
+  transform: scale(0.96);
+}
+
+.heli-icon-button--coral {
+  color: var(--heli-coral-600);
+  background: var(--heli-coral-50);
+  border-color: var(--heli-coral-100);
+}
+
+.heli-icon-button--teal {
+  color: var(--heli-teal-700);
+  background: var(--heli-teal-50);
+  border-color: var(--heli-teal-100);
+}
+
+/* =======================================================
+   CAMPOS
+======================================================= */
+
+.heli-field {
+  display: flex;
+  flex-direction: column;
+  gap: var(--heli-space-2);
+}
+
+.heli-field__label {
+  color: var(--heli-text-primary);
+
+  font-size: var(--heli-font-size-sm);
+  font-weight: 600;
+}
+
+.heli-input-wrapper {
+  min-height: 56px;
+
+  display: flex;
+  align-items: center;
+  gap: var(--heli-space-3);
+
+  padding: 0 var(--heli-space-4);
+
+  background: var(--heli-surface);
+  border: 1px solid var(--heli-border-light);
+  border-radius: var(--heli-radius-md);
+
+  box-shadow: var(--heli-shadow-xs);
+
+  transition:
+    border-color var(--heli-transition-fast),
+    box-shadow var(--heli-transition-fast),
+    background var(--heli-transition-fast);
+}
+
+.heli-input-wrapper:focus-within {
+  border-color: var(--heli-border-focus);
+
+  box-shadow:
+    0 0 0 4px rgba(0, 180, 200, 0.09);
+}
+
+.heli-input-wrapper--error {
+  border-color: var(--heli-danger);
+}
+
+.heli-input-wrapper--disabled {
+  opacity: 0.55;
+  pointer-events: none;
+}
+
+.heli-input-wrapper__icon {
+  flex: 0 0 auto;
+
+  width: 20px;
+  height: 20px;
+
+  color: var(--heli-text-muted);
+}
+
+.heli-input {
+  width: 100%;
+
+  padding: 0;
+
+  color: var(--heli-text-primary);
+  background: transparent;
+
+  border: 0;
+  outline: 0;
+
+  font-family: var(--heli-font-body);
+  font-size: var(--heli-font-size-md);
+}
+
+.heli-input::placeholder {
+  color: var(--heli-text-muted);
+}
+
+.heli-input-action {
+  flex: 0 0 36px;
+
+  width: 36px;
+  height: 36px;
+
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  padding: 0;
+
+  color: var(--heli-text-muted);
+  background: transparent;
+
+  border: 0;
+  border-radius: var(--heli-radius-sm);
+}
+
+.heli-field__message {
+  min-height: 16px;
+  margin: 0;
+
+  color: var(--heli-text-muted);
+
+  font-size: 11px;
+  line-height: 1.4;
+}
+
+.heli-field__message--error {
+  color: var(--heli-danger);
+}
+
+.heli-field__message--success {
+  color: var(--heli-success-dark);
+}
+
+/* =======================================================
+   CHIPS
+======================================================= */
+
+.heli-chip {
+  min-height: 34px;
+
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--heli-space-1);
+
+  padding: 0 var(--heli-space-3);
+
+  color: var(--heli-text-secondary);
+  background: var(--heli-surface);
+
+  border: 1px solid var(--heli-border-medium);
+  border-radius: var(--heli-radius-round);
+
+  font-size: var(--heli-font-size-xs);
+  font-weight: 600;
+
+  cursor: pointer;
+}
+
+.heli-chip--selected {
+  color: var(--heli-teal-700);
+  background: var(--heli-teal-50);
+
+  border-color: var(--heli-teal-500);
+}
+
+.heli-chip--coral {
+  color: var(--heli-coral-700);
+  background: var(--heli-coral-50);
+
+  border-color: var(--heli-coral-100);
+}
+
+.heli-chip--disabled {
+  opacity: 0.45;
+  pointer-events: none;
+}
+
+/* =======================================================
+   ESTADOS
+======================================================= */
+
+.heli-status-pill {
+  min-height: 28px;
+
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+
+  padding: 0 10px;
+
+  border-radius: var(--heli-radius-round);
+
+  font-size: 11px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.heli-status-pill::before {
+  content: '';
+
+  width: 7px;
+  height: 7px;
+
+  border-radius: 50%;
+}
+
+.heli-status-pill--connected {
+  color: var(--heli-success-dark);
+  background: var(--heli-success-soft);
+}
+
+.heli-status-pill--connected::before {
+  background: var(--heli-success);
+}
+
+.heli-status-pill--disconnected {
+  color: var(--heli-text-secondary);
+  background: var(--heli-surface-muted);
+}
+
+.heli-status-pill--disconnected::before {
+  background: var(--heli-text-muted);
+}
+
+.heli-status-pill--syncing {
+  color: var(--heli-teal-700);
+  background: var(--heli-teal-50);
+}
+
+.heli-status-pill--syncing::before {
+  background: var(--heli-teal-500);
+}
+
+.heli-status-pill--warning {
+  color: var(--heli-warning-dark);
+  background: var(--heli-warning-soft);
+}
+
+.heli-status-pill--warning::before {
+  background: var(--heli-warning);
+}
+
+/* =======================================================
+   TARJETA UV
+======================================================= */
+
+.heli-uv-card {
+  padding: var(--heli-space-5);
+
+  background: var(--heli-surface);
+  border: 1px solid var(--heli-border-light);
+  border-radius: var(--heli-radius-xl);
+
+  box-shadow: var(--heli-shadow-md);
+}
+
+.heli-uv-card__top {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--heli-space-4);
+}
+
+.heli-uv-card__value-group {
+  display: flex;
+  align-items: center;
+  gap: var(--heli-space-3);
+}
+
+.heli-uv-card__value {
+  margin: 0;
+
+  color: var(--heli-text-primary);
+
+  font-family: var(--heli-font-display);
+  font-size: 54px;
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: -2px;
+}
+
+.heli-uv-card__icon {
+  flex: 0 0 58px;
+
+  width: 58px;
+  height: 58px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  color: var(--heli-uv-high);
+  background: var(--heli-uv-high-soft);
+
+  border-radius: 50%;
+}
+
+.heli-uv-card__icon ion-icon {
+  width: 31px;
+  height: 31px;
+}
+
+.heli-uv-card__meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--heli-space-3);
+
+  margin-top: var(--heli-space-4);
+}
+
+/* =======================================================
+   ESCALA UV
+======================================================= */
+
+.heli-uv-scale {
+  margin-top: var(--heli-space-5);
+}
+
+.heli-uv-scale__track {
+  position: relative;
+
+  width: 100%;
+  height: 9px;
+
+  border-radius: var(--heli-radius-round);
+
+  background:
+    linear-gradient(
+      90deg,
+      var(--heli-uv-low) 0%,
+      var(--heli-uv-moderate) 28%,
+      var(--heli-uv-high) 50%,
+      var(--heli-uv-very-high) 75%,
+      var(--heli-uv-extreme) 100%
+    );
+}
+
+.heli-uv-scale__marker {
+  position: absolute;
+  top: -9px;
+
+  width: 0;
+  height: 0;
+
+  border-left: 6px solid transparent;
+  border-right: 6px solid transparent;
+  border-top: 8px solid var(--heli-coral-600);
+
+  transform: translateX(-50%);
+}
+
+.heli-uv-scale__labels {
+  display: flex;
+  justify-content: space-between;
+
+  margin-top: var(--heli-space-2);
+
+  color: var(--heli-text-muted);
+
+  font-size: var(--heli-font-size-2xs);
+  font-weight: 600;
+}
+
+/* =======================================================
+   RECOMENDACIÓN
+======================================================= */
+
+.heli-recommendation-card {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--heli-space-3);
+
+  padding: var(--heli-space-4);
+
+  background:
+    linear-gradient(
+      135deg,
+      var(--heli-coral-50),
+      var(--heli-surface)
+    );
+
+  border: 1px solid var(--heli-coral-100);
+  border-radius: var(--heli-radius-lg);
+
+  box-shadow: var(--heli-shadow-xs);
+}
+
+.heli-recommendation-card__icon {
+  flex: 0 0 42px;
+
+  width: 42px;
+  height: 42px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  color: var(--heli-coral-600);
+  background: var(--heli-surface);
+
+  border-radius: 50%;
+}
+
+.heli-recommendation-card__content {
+  flex: 1;
+  min-width: 0;
+}
+
+.heli-recommendation-card__title {
+  margin: 0 0 4px;
+
+  color: var(--heli-text-primary);
+
+  font-size: var(--heli-font-size-sm);
+  font-weight: 700;
+}
+
+.heli-recommendation-card__text {
+  margin: 0;
+
+  color: var(--heli-text-secondary);
+
+  font-size: var(--heli-font-size-sm);
+  line-height: 1.45;
+}
+
+/* =======================================================
+   PROTECTOR SOLAR
+======================================================= */
+
+.heli-sunscreen-card {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: center;
+  gap: var(--heli-space-4);
+
+  padding: var(--heli-space-4);
+
+  background: var(--heli-surface);
+  border: 1px solid var(--heli-border-light);
+  border-radius: var(--heli-radius-lg);
+
+  box-shadow: var(--heli-shadow-sm);
+}
+
+.heli-sunscreen-card__icon {
+  width: 48px;
+  height: 58px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  color: var(--heli-coral-600);
+  background: var(--heli-coral-50);
+
+  border-radius: var(--heli-radius-sm);
+}
+
+.heli-sunscreen-card__content {
+  min-width: 0;
+}
+
+.heli-sunscreen-card__time {
+  margin: 4px 0 0;
+
+  color: var(--heli-text-primary);
+
+  font-family: var(--heli-font-display);
+  font-size: var(--heli-font-size-2xl);
+  font-weight: 600;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+}
+
+/* =======================================================
+   DISPOSITIVO
+======================================================= */
+
+.heli-device-card {
+  display: flex;
+  align-items: center;
+  gap: var(--heli-space-4);
+
+  padding: var(--heli-space-4);
+
+  background: var(--heli-surface);
+  border: 1px solid var(--heli-border-light);
+  border-radius: var(--heli-radius-lg);
+
+  box-shadow: var(--heli-shadow-sm);
+}
+
+.heli-device-card__image {
+  flex: 0 0 62px;
+
+  width: 62px;
+  height: 62px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  background: var(--heli-gradient-soft);
+  border-radius: var(--heli-radius-md);
+}
+
+.heli-device-card__content {
+  flex: 1;
+  min-width: 0;
+}
+
+.heli-device-card__name {
+  margin: 0;
+
+  color: var(--heli-text-primary);
+
+  font-size: var(--heli-font-size-sm);
+  font-weight: 700;
+}
+
+.heli-device-card__meta {
+  margin: 4px 0 0;
+
+  color: var(--heli-text-muted);
+
+  font-size: 11px;
+}
+
+/* =======================================================
+   BANNER DE SINCRONIZACIÓN
+======================================================= */
+
+.heli-sync-banner {
+  display: flex;
+  align-items: center;
+  gap: var(--heli-space-3);
+
+  padding: 12px 14px;
+
+  color: var(--heli-teal-700);
+  background: var(--heli-teal-50);
+
+  border: 1px solid rgba(0, 180, 200, 0.15);
+  border-radius: var(--heli-radius-md);
+
+  font-size: var(--heli-font-size-xs);
+  font-weight: 600;
+}
+
+.heli-sync-banner__icon {
+  flex: 0 0 auto;
+
+  width: 20px;
+  height: 20px;
+}
+
+.heli-sync-banner__text {
+  flex: 1;
+  min-width: 0;
+}
+
+.heli-sync-banner--warning {
+  color: var(--heli-warning-dark);
+  background: var(--heli-warning-soft);
+
+  border-color: rgba(245, 158, 11, 0.18);
+}
+
+.heli-sync-banner--error {
+  color: var(--heli-danger-dark);
+  background: var(--heli-danger-soft);
+
+  border-color: rgba(239, 68, 68, 0.18);
+}
+
+/* =======================================================
+   CONTROL SEGMENTADO
+======================================================= */
+
+.heli-segmented {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+
+  padding: 4px;
+
+  background: var(--heli-surface-muted);
+  border-radius: var(--heli-radius-md);
+}
+
+.heli-segmented__item {
+  min-height: 38px;
+
+  padding: 0 10px;
+
+  color: var(--heli-text-secondary);
+  background: transparent;
+
+  border: 0;
+  border-radius: var(--heli-radius-sm);
+
+  font-size: var(--heli-font-size-xs);
+  font-weight: 600;
+
+  cursor: pointer;
+}
+
+.heli-segmented__item--active {
+  color: var(--heli-text-primary);
+  background: var(--heli-surface);
+
+  box-shadow: var(--heli-shadow-xs);
+}
+
+/* =======================================================
+   LISTAS DE CONFIGURACIÓN
+======================================================= */
+
+.heli-settings-list {
+  overflow: hidden;
+
+  background: var(--heli-surface);
+  border: 1px solid var(--heli-border-light);
+  border-radius: var(--heli-radius-xl);
+
+  box-shadow: var(--heli-shadow-xs);
+}
+
+.heli-settings-row {
+  width: 100%;
+  min-height: 64px;
+
+  display: flex;
+  align-items: center;
+  gap: var(--heli-space-3);
+
+  padding: var(--heli-space-3) var(--heli-space-4);
+
+  color: var(--heli-text-primary);
+  background: transparent;
+
+  border: 0;
+  border-bottom: 1px solid var(--heli-border-light);
+
+  text-align: left;
+}
+
+.heli-settings-row:last-child {
+  border-bottom: 0;
+}
+
+.heli-settings-row__icon {
+  flex: 0 0 40px;
+
+  width: 40px;
+  height: 40px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  color: var(--heli-teal-700);
+  background: var(--heli-teal-50);
+
+  border-radius: var(--heli-radius-sm);
+}
+
+.heli-settings-row__content {
+  flex: 1;
+  min-width: 0;
+}
+
+.heli-settings-row__title {
+  margin: 0;
+
+  color: var(--heli-text-primary);
+
+  font-size: var(--heli-font-size-sm);
+  font-weight: 600;
+}
+
+.heli-settings-row__subtitle {
+  margin: 3px 0 0;
+
+  color: var(--heli-text-muted);
+
+  font-size: 11px;
+}
+
+/* =======================================================
+   ESTADOS VACÍOS, ERROR Y CARGA
+======================================================= */
+
+.heli-state {
+  min-height: 260px;
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: var(--heli-space-3);
+
+  padding: var(--heli-space-6);
+
+  text-align: center;
+}
+
+.heli-state__icon {
+  width: 64px;
+  height: 64px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  color: var(--heli-teal-700);
+  background: var(--heli-teal-50);
+
+  border-radius: 50%;
+}
+
+.heli-state__icon ion-icon {
+  width: 30px;
+  height: 30px;
+}
+
+.heli-state__title {
+  margin: var(--heli-space-2) 0 0;
+
+  color: var(--heli-text-primary);
+
+  font-family: var(--heli-font-display);
+  font-size: var(--heli-font-size-lg);
+  font-weight: 600;
+}
+
+.heli-state__text {
+  max-width: 300px;
+  margin: 0;
+
+  color: var(--heli-text-secondary);
+
+  font-size: var(--heli-font-size-sm);
+  line-height: 1.5;
+}
+
+.heli-skeleton {
+  position: relative;
+  overflow: hidden;
+
+  background: var(--heli-surface-muted);
+  border-radius: var(--heli-radius-sm);
+}
+
+.heli-skeleton::after {
+  content: '';
+
+  position: absolute;
+  inset: 0;
+
+  background:
+    linear-gradient(
+      90deg,
+      transparent,
+      rgba(255, 255, 255, 0.55),
+      transparent
+    );
+
+  transform: translateX(-100%);
+
+  animation: heli-skeleton 1.4s infinite;
+}
+
+@keyframes heli-skeleton {
+  100% {
+    transform: translateX(100%);
+  }
+}
+
+/* =======================================================
+   BOTTOM SHEET
+======================================================= */
+
+.heli-sheet {
+  position: relative;
+
+  padding:
+    var(--heli-space-4)
+    var(--heli-space-5)
+    calc(env(safe-area-inset-bottom) + var(--heli-space-5));
+
+  background: var(--heli-surface);
+
+  border-radius:
+    var(--heli-radius-2xl)
+    var(--heli-radius-2xl)
+    0
+    0;
+
+  box-shadow:
+    0 -12px 40px rgba(13, 27, 42, 0.12);
+}
+
+.heli-sheet__handle {
+  width: 42px;
+  height: 5px;
+
+  margin: 0 auto var(--heli-space-5);
+
+  background: var(--heli-border-medium);
+  border-radius: var(--heli-radius-round);
+}
+
+.heli-sheet__title {
+  margin: 0;
+
+  color: var(--heli-text-primary);
+
+  font-family: var(--heli-font-display);
+  font-size: 22px;
+  font-weight: 700;
+}
+
+.heli-sheet__subtitle {
+  margin: 6px 0 0;
+
+  color: var(--heli-text-secondary);
+
+  font-size: var(--heli-font-size-sm);
+  line-height: 1.5;
+}
+
+.heli-sheet__content {
+  display: flex;
+  flex-direction: column;
+  gap: var(--heli-space-5);
+
+  margin-top: var(--heli-space-6);
+}
+
+/* =======================================================
+   MODAL DE IONIC
+======================================================= */
+
+ion-modal.heli-bottom-sheet {
+  --height: auto;
+  --border-radius:
+    var(--heli-radius-2xl)
+    var(--heli-radius-2xl)
+    0
+    0;
+  --background: var(--heli-surface);
+  --box-shadow:
+    0 -12px 40px rgba(13, 27, 42, 0.14);
+
+  align-items: flex-end;
+}
+
+ion-modal.heli-center-modal {
+  --width: calc(100% - 40px);
+  --max-width: 440px;
+  --height: auto;
+  --border-radius: var(--heli-radius-2xl);
+  --background: var(--heli-surface);
+}
+
+/* =======================================================
+   TOAST
+======================================================= */
+
+ion-toast.heli-toast {
+  --background: var(--heli-navy-900);
+  --color: #ffffff;
+  --border-radius: var(--heli-radius-md);
+  --box-shadow: var(--heli-shadow-lg);
+
+  font-size: var(--heli-font-size-sm);
+  font-weight: 600;
+}

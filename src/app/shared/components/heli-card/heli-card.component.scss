@@ -1,0 +1,29 @@
+:host {
+  display: block;
+}
+
+.heli-card {
+  position: relative;
+}
+
+.heli-card__inner {
+  position: relative;
+  z-index: 1;
+}
+
+.heli-card__interaction-layer {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+
+  width: 100%;
+  height: 100%;
+
+  padding: 0;
+
+  background: transparent;
+  border: 0;
+  border-radius: inherit;
+
+  cursor: pointer;
+}

@@ -1,0 +1,365 @@
+:host {
+  display: block;
+  min-height: 100%;
+}
+
+ion-content {
+  --background: #fffaf3;
+}
+
+.register-page {
+  display: flex;
+  min-height: 100%;
+  flex-direction: column;
+  overflow: hidden;
+  padding: 26px 22px 0;
+}
+
+.register-container {
+  width: min(100%, 420px);
+  margin: 0 auto;
+}
+
+.register-header {
+  text-align: center;
+
+  .register-logo {
+    display: block;
+    width: clamp(170px, 48vw, 210px);
+    height: auto;
+    margin: 0 auto 20px;
+    object-fit: contain;
+  }
+
+  h1 {
+    margin: 0;
+    color: #172b4d;
+    font-family: 'Sora', sans-serif;
+    font-size: clamp(1.72rem, 6vw, 2rem);
+    font-weight: 700;
+    line-height: 1.18;
+    letter-spacing: -0.04em;
+  }
+
+  p {
+    max-width: 370px;
+    margin: 10px auto 0;
+    color: #64748b;
+    font-family: 'Inter', sans-serif;
+    font-size: 0.91rem;
+    line-height: 1.5;
+  }
+}
+
+.register-form {
+  display: flex;
+  flex-direction: column;
+  gap: 17px;
+  margin-top: 28px;
+}
+
+.form-field {
+  display: flex;
+  flex-direction: column;
+
+  > label {
+    margin-bottom: 7px;
+    color: #243651;
+    font-family: 'Inter', sans-serif;
+    font-size: 0.87rem;
+    font-weight: 650;
+  }
+}
+
+.input-shell {
+  display: flex;
+  min-height: 54px;
+  align-items: center;
+  gap: 11px;
+  padding: 0 15px;
+  border: 1.5px solid #d9e1e8;
+  border-radius: 16px;
+  background: #ffffff;
+  box-shadow: 0 5px 18px rgb(36 54 81 / 5%);
+  transition:
+    border-color 160ms ease,
+    box-shadow 160ms ease,
+    background-color 160ms ease;
+
+  &:focus-within {
+    border-color: #25a6a2;
+    box-shadow:
+      0 0 0 4px rgb(37 166 162 / 11%),
+      0 7px 20px rgb(36 54 81 / 6%);
+  }
+
+  > ion-icon {
+    flex: 0 0 auto;
+    color: #78909c;
+    font-size: 1.18rem;
+  }
+
+  ion-input {
+    --color: #172b4d;
+    --placeholder-color: #9ba8b3;
+    --placeholder-opacity: 1;
+    --padding-start: 0;
+    --padding-end: 0;
+
+    min-height: 50px;
+    font-family: 'Inter', sans-serif;
+    font-size: 0.94rem;
+  }
+}
+
+.input-shell--error {
+  border-color: #df6b6b;
+  background: #fffafa;
+
+  &:focus-within {
+    border-color: #df6b6b;
+    box-shadow: 0 0 0 4px rgb(223 107 107 / 10%);
+  }
+}
+
+.password-toggle {
+  display: grid;
+  flex: 0 0 32px;
+  width: 32px;
+  height: 32px;
+  place-items: center;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  color: #6f8292;
+  cursor: pointer;
+
+  ion-icon {
+    font-size: 1.18rem;
+  }
+
+  &:active {
+    background: #f1f5f7;
+  }
+}
+
+.field-error {
+  display: block;
+  margin: 6px 4px 0;
+  color: #c65353;
+  font-family: 'Inter', sans-serif;
+  font-size: 0.77rem;
+  line-height: 1.35;
+}
+
+.password-requirement {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  margin-top: -7px;
+  padding-left: 3px;
+  color: #84939e;
+  font-family: 'Inter', sans-serif;
+  font-size: 0.78rem;
+
+  ion-icon {
+    color: #aab5bd;
+    font-size: 1rem;
+    transition: color 160ms ease;
+  }
+
+  .requirement-valid {
+    color: #25a6a2;
+  }
+}
+
+.terms-row {
+  display: grid;
+  grid-template-columns: 22px 1fr;
+  align-items: start;
+  gap: 10px;
+  cursor: pointer;
+
+  > input {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    opacity: 0;
+    pointer-events: none;
+  }
+
+  .custom-checkbox {
+    display: grid;
+    width: 22px;
+    height: 22px;
+    place-items: center;
+    border: 1.5px solid #bcc8d0;
+    border-radius: 7px;
+    background: #ffffff;
+    color: transparent;
+    transition:
+      border-color 160ms ease,
+      background-color 160ms ease,
+      color 160ms ease;
+
+    ion-icon {
+      font-size: 1rem;
+    }
+  }
+
+  input:checked + .custom-checkbox {
+    border-color: #25a6a2;
+    background: #25a6a2;
+    color: #ffffff;
+  }
+
+  input:focus-visible + .custom-checkbox {
+    box-shadow: 0 0 0 4px rgb(37 166 162 / 12%);
+  }
+}
+
+.terms-text {
+  color: #687986;
+  font-family: 'Inter', sans-serif;
+  font-size: 0.79rem;
+  line-height: 1.45;
+
+  button {
+    display: inline;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    color: #e66f62;
+    font: inherit;
+    font-weight: 650;
+    text-decoration: underline;
+    text-underline-offset: 2px;
+    cursor: pointer;
+  }
+}
+
+.terms-error {
+  margin-top: -10px;
+}
+
+.register-button {
+  --background: linear-gradient(
+    135deg,
+    #f08a75 0%,
+    #e96f68 100%
+  );
+  --background-hover: linear-gradient(
+    135deg,
+    #ec7e69 0%,
+    #df635d 100%
+  );
+  --background-activated: #df635d;
+  --border-radius: 17px;
+  --box-shadow: 0 10px 25px rgb(233 111 104 / 25%);
+  --color: #ffffff;
+
+  min-height: 55px;
+  margin: 4px 0 0;
+  font-family: 'Inter', sans-serif;
+  font-size: 0.96rem;
+  font-weight: 700;
+  letter-spacing: 0;
+
+  ion-spinner {
+    width: 21px;
+    height: 21px;
+  }
+
+  &::part(native) {
+    text-transform: none;
+  }
+}
+
+.login-link {
+  display: flex;
+  justify-content: center;
+  gap: 5px;
+  margin-top: 23px;
+  color: #788895;
+  font-family: 'Inter', sans-serif;
+  font-size: 0.88rem;
+
+  a {
+    color: #e66f62;
+    font-weight: 700;
+    text-decoration: none;
+  }
+}
+
+.sun-decoration {
+  width: min(340px, 82vw);
+  height: 150px;
+  flex: 0 0 150px;
+  align-self: center;
+  overflow: hidden;
+  margin-top: 25px;
+  transform: translateX(-10px);
+  pointer-events: none;
+
+  img {
+    display: block;
+    width: 100%;
+    height: auto;
+    transform: translateY(2px);
+    opacity: 0.98;
+  }
+}
+
+@media (max-height: 760px) {
+  .register-page {
+    padding-top: 20px;
+  }
+
+  .register-header {
+    .register-logo {
+      width: 168px;
+      margin-bottom: 14px;
+    }
+
+    p {
+      margin-top: 7px;
+      font-size: 0.84rem;
+    }
+  }
+
+  .register-form {
+    gap: 13px;
+    margin-top: 20px;
+  }
+
+  .input-shell {
+    min-height: 49px;
+    border-radius: 14px;
+
+    ion-input {
+      min-height: 46px;
+    }
+  }
+
+  .sun-decoration {
+    height: 125px;
+    flex-basis: 125px;
+    margin-top: 18px;
+  }
+}
+
+@media (max-width: 360px) {
+  .register-page {
+    padding-inline: 17px;
+  }
+
+  .register-header p {
+    font-size: 0.83rem;
+  }
+
+  .terms-text {
+    font-size: 0.75rem;
+  }
+}

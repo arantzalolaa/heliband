@@ -1,0 +1,83 @@
+<div class="heli-field">
+  @if (label()) {
+    <label
+      class="heli-field__label"
+      [attr.for]="name()"
+    >
+      {{ label() }}
+    </label>
+  }
+
+  <div
+    class="heli-input-wrapper"
+    [class.heli-input-wrapper--error]="hasError"
+    [class.heli-input-wrapper--disabled]="isDisabled"
+  >
+    @if (leadingIcon()) {
+      <ion-icon
+        class="heli-input-wrapper__icon"
+        [name]="leadingIcon()"
+        aria-hidden="true"
+      ></ion-icon>
+    }
+
+    <input
+      class="heli-input"
+      [id]="name()"
+      [name]="name()"
+      [type]="resolvedType"
+      [value]="value"
+      [placeholder]="placeholder()"
+      [disabled]="isDisabled"
+      [attr.autocomplete]="autocomplete()"
+      [attr.inputmode]="inputMode()"
+      [attr.aria-invalid]="hasError"
+      [attr.aria-describedby]="
+        name() ? name() + '-message' : null
+      "
+      (input)="handleInput($event)"
+      (blur)="handleBlur()"
+    />
+
+    @if (showPasswordAction) {
+      <button
+        class="heli-input-action"
+        type="button"
+        [attr.aria-label]="
+          passwordVisible
+            ? 'Ocultar contraseña'
+            : 'Mostrar contraseña'
+        "
+        (click)="togglePasswordVisibility()"
+      >
+        <ion-icon
+          [name]="
+            passwordVisible
+              ? 'eye-off-outline'
+              : 'eye-outline'
+          "
+          aria-hidden="true"
+        ></ion-icon>
+      </button>
+    }
+  </div>
+
+  @if (errorMessage()) {
+    <p
+      class="
+        heli-field__message
+        heli-field__message--error
+      "
+      [id]="name() + '-message'"
+    >
+      {{ errorMessage() }}
+    </p>
+  } @else if (helperText()) {
+    <p
+      class="heli-field__message"
+      [id]="name() + '-message'"
+    >
+      {{ helperText() }}
+    </p>
+  }
+</div>

@@ -1,0 +1,199 @@
+:host {
+  display: block;
+  width: 100%;
+}
+
+:host(.heli-button-host--fit) {
+  display: inline-block;
+  width: auto;
+}
+
+.heli-button {
+  width: 100%;
+  min-height: 52px;
+
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--heli-space-2);
+
+  padding: 0 var(--heli-space-5);
+
+  border: 0;
+  border-radius: var(--heli-radius-md);
+
+  font-family: var(--heli-font-body);
+  font-size: var(--heli-font-size-md);
+  font-weight: 700;
+  line-height: 1;
+
+  cursor: pointer;
+
+  transition:
+    transform var(--heli-transition-fast),
+    opacity var(--heli-transition-fast),
+    box-shadow var(--heli-transition-fast),
+    background var(--heli-transition-fast);
+}
+
+.heli-button:hover:not(:disabled) {
+  filter: brightness(1.02);
+}
+
+.heli-button:active:not(:disabled) {
+  transform: scale(0.98);
+}
+
+.heli-button:focus-visible {
+  outline: 3px solid rgba(0, 180, 200, 0.22);
+  outline-offset: 3px;
+}
+
+.heli-button:disabled {
+  opacity: 0.5;
+
+  cursor: not-allowed;
+  pointer-events: none;
+
+  box-shadow: none;
+}
+
+/* =====================================================
+   TAMAÑOS
+===================================================== */
+
+.heli-button--fit {
+  width: auto;
+}
+
+.heli-button--small {
+  width: auto;
+  min-height: 40px;
+
+  padding: 0 var(--heli-space-4);
+
+  border-radius: var(--heli-radius-sm);
+
+  font-size: var(--heli-font-size-sm);
+}
+
+/* =====================================================
+   VARIANTES
+===================================================== */
+
+.heli-button--primary {
+  color: var(--heli-text-inverse);
+  background: var(--heli-gradient-primary);
+
+  box-shadow: var(--heli-shadow-coral);
+}
+
+.heli-button--teal {
+  color: var(--heli-text-inverse);
+  background: var(--heli-gradient-teal);
+
+  box-shadow: var(--heli-shadow-teal);
+}
+
+.heli-button--secondary {
+  color: var(--heli-teal-700);
+  background: var(--heli-surface);
+
+  border: 1.5px solid var(--heli-teal-500);
+}
+
+.heli-button--neutral {
+  color: var(--heli-text-primary);
+  background: var(--heli-surface-muted);
+
+  border: 1px solid var(--heli-border-light);
+}
+
+.heli-button--ghost {
+  color: var(--heli-teal-700);
+  background: transparent;
+
+  box-shadow: none;
+}
+
+.heli-button--danger {
+  color: var(--heli-danger-dark);
+  background: var(--heli-danger-soft);
+
+  border: 1px solid rgba(239, 68, 68, 0.16);
+  box-shadow: none;
+}
+
+/* =====================================================
+   CONTENIDO
+===================================================== */
+
+.heli-button__label {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.heli-button__icon {
+  display: contents;
+}
+
+.heli-button__icon:empty {
+  display: none;
+}
+
+.heli-button__icon ::ng-deep ion-icon {
+  flex: 0 0 auto;
+
+  width: 20px;
+  height: 20px;
+}
+
+/* =====================================================
+   INDICADOR DE CARGA
+===================================================== */
+
+.heli-button__spinner {
+  flex: 0 0 19px;
+
+  width: 19px;
+  height: 19px;
+
+  border: 2px solid rgba(255, 255, 255, 0.38);
+  border-top-color: currentColor;
+  border-radius: 50%;
+
+  animation: heli-button-spin 700ms linear infinite;
+}
+
+.heli-button--secondary .heli-button__spinner,
+.heli-button--neutral .heli-button__spinner,
+.heli-button--ghost .heli-button__spinner,
+.heli-button--danger .heli-button__spinner {
+  border-color: rgba(13, 27, 42, 0.14);
+  border-top-color: currentColor;
+}
+
+@keyframes heli-button-spin {
+  from {
+    transform: rotate(0deg);
+  }
+
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* =====================================================
+   MOVIMIENTO REDUCIDO
+===================================================== */
+
+@media (prefers-reduced-motion: reduce) {
+  .heli-button {
+    transition: none;
+  }
+
+  .heli-button__spinner {
+    animation-duration: 1.2s;
+  }
+}

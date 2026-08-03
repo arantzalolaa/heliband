@@ -1,0 +1,27 @@
+.heli-tabs {
+  --background: #ffffff;
+  --border: 1px solid #edf0f4;
+
+  min-height: 70px;
+  padding-top: 6px;
+  padding-bottom: env(safe-area-inset-bottom);
+
+  box-shadow: 0 -8px 24px rgba(13, 27, 42, 0.06);
+}
+
+ion-tab-button {
+  --color: #8a96a6;
+  --color-selected: #007f91;
+  --background: transparent;
+  --background-focused: transparent;
+  --ripple-color: rgba(0, 180, 200, 0.08);
+
+  font-size: 10px;
+  font-weight: 600;
+}
+
+ion-tab-button ion-icon {
+  width: 23px;
+  height: 23px;
+  margin-bottom: 3px;
+}

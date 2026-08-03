@@ -1,0 +1,493 @@
+:host {
+  display: block;
+  min-height: 100%;
+}
+
+.login-content {
+  --background: var(--heli-background);
+}
+
+/* =====================================================
+   PÁGINA
+===================================================== */
+
+.login-page {
+  position: relative;
+  overflow: hidden;
+
+  min-height: 100%;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  padding:
+    calc(env(safe-area-inset-top) + 10px)
+    var(--heli-page-padding)
+    calc(env(safe-area-inset-bottom) + 114px);
+
+  background:
+    radial-gradient(
+      circle at 92% 2%,
+      rgba(255, 77, 157, 0.07),
+      transparent 220px
+    ),
+    radial-gradient(
+      circle at 0% 50%,
+      rgba(0, 180, 200, 0.06),
+      transparent 260px
+    ),
+    var(--heli-background);
+}
+
+.login-page__container {
+  position: relative;
+  z-index: 2;
+
+  width: 100%;
+  max-width: 420px;
+
+  display: flex;
+  flex-direction: column;
+}
+
+.login-page__glow {
+  position: absolute;
+
+  border-radius: 50%;
+
+  filter: blur(28px);
+  pointer-events: none;
+}
+
+.login-page__glow--top {
+  top: -120px;
+  right: -90px;
+
+  width: 240px;
+  height: 240px;
+
+  background: rgba(255, 106, 77, 0.06);
+}
+
+.login-page__glow--left {
+  top: 42%;
+  left: -140px;
+
+  width: 260px;
+  height: 260px;
+
+  background: rgba(0, 180, 200, 0.05);
+}
+
+/* =====================================================
+   MARCA
+===================================================== */
+
+.login-brand {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+
+  margin-bottom: 24px;
+
+  text-align: center;
+}
+
+.login-brand__logo {
+  width: min(220px, 62vw);
+  height: auto;
+
+  margin-bottom: 12px;
+
+  object-fit: contain;
+}
+
+.login-brand__welcome {
+  width: 100%;
+}
+
+.login-brand__title {
+  margin: 0;
+
+  color: var(--heli-text-primary);
+
+  font-family: var(--heli-font-display);
+  font-size: clamp(28px, 7vw, 31px);
+  font-weight: 600;
+  line-height: 1.2;
+  letter-spacing: -0.55px;
+}
+
+.login-brand__subtitle {
+  width: 100%;
+  max-width: 360px;
+
+  margin:
+    9px
+    auto
+    0;
+
+  color: var(--heli-text-secondary);
+
+  font-family: var(--heli-font-body);
+  font-size: 13px;
+  font-weight: 400;
+  line-height: 1.55;
+}
+
+/* =====================================================
+   FORMULARIO
+===================================================== */
+
+.login-form {
+  display: flex;
+  flex-direction: column;
+}
+
+.login-form__fields {
+  display: flex;
+  flex-direction: column;
+  gap: var(--heli-space-4);
+}
+
+.login-form__forgot {
+  display: flex;
+  justify-content: flex-end;
+
+  margin: 10px 0 18px;
+  padding-right: 2px;
+}
+
+.login-form__forgot-link {
+  color: var(--heli-teal-700);
+
+  font-family: var(--heli-font-body);
+  font-size: var(--heli-font-size-xs);
+  font-weight: 700;
+  text-decoration: none;
+
+  transition:
+    opacity var(--heli-transition-fast),
+    color var(--heli-transition-fast);
+}
+
+.login-form__forgot-link:hover {
+  color: var(--heli-teal-600);
+}
+
+.login-form__forgot-link:active {
+  opacity: 0.65;
+}
+
+/* =====================================================
+   CAMPOS DEL LOGIN
+===================================================== */
+
+:host ::ng-deep app-heli-input .heli-field {
+  gap: 6px;
+}
+
+:host ::ng-deep app-heli-input .heli-input-wrapper {
+  min-height: 54px;
+
+  border-radius: 15px;
+}
+
+:host ::ng-deep app-heli-input .heli-field__label {
+  font-size: 13px;
+  font-weight: 600;
+}
+
+:host ::ng-deep app-heli-input .heli-input {
+  font-size: 15px;
+}
+
+:host ::ng-deep app-heli-input .heli-field__message {
+  min-height: 14px;
+}
+
+/* =====================================================
+   BOTÓN PRINCIPAL
+===================================================== */
+
+:host ::ng-deep app-heli-button .heli-button--primary {
+  background:
+    linear-gradient(
+      135deg,
+      #ff754f 0%,
+      #ff654d 55%,
+      #ff5875 100%
+    );
+
+  box-shadow:
+    0 8px 20px
+    rgba(255, 106, 77, 0.18);
+}
+
+/* =====================================================
+   ERROR GENERAL
+===================================================== */
+
+.login-error {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--heli-space-2);
+
+  margin-bottom: var(--heli-space-4);
+  padding: 12px 14px;
+
+  color: var(--heli-danger-dark);
+  background: var(--heli-danger-soft);
+
+  border:
+    1px solid
+    rgba(239, 68, 68, 0.16);
+  border-radius: var(--heli-radius-md);
+}
+
+.login-error__indicator {
+  flex: 0 0 8px;
+
+  width: 8px;
+  height: 8px;
+
+  margin-top: 5px;
+
+  background: var(--heli-danger);
+  border-radius: 50%;
+}
+
+.login-error__text {
+  margin: 0;
+
+  font-family: var(--heli-font-body);
+  font-size: var(--heli-font-size-xs);
+  font-weight: 600;
+  line-height: 1.45;
+}
+
+/* =====================================================
+   SEPARADOR
+===================================================== */
+
+.login-divider {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+
+  margin: 24px 0 14px;
+}
+
+.login-divider__line {
+  flex: 1;
+
+  height: 1px;
+
+  background: var(--heli-border-medium);
+}
+
+.login-divider__text {
+  color: var(--heli-text-muted);
+
+  font-family: var(--heli-font-body);
+  font-size: 12px;
+  font-weight: 600;
+}
+
+/* =====================================================
+   REGISTRO
+===================================================== */
+
+.login-register {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 5px;
+
+  margin-bottom: 18px;
+
+  text-align: center;
+}
+
+.login-register__text {
+  color: var(--heli-text-secondary);
+
+  font-family: var(--heli-font-body);
+  font-size: var(--heli-font-size-sm);
+}
+
+.login-register__link {
+  color: var(--heli-teal-700);
+
+  font-family: var(--heli-font-body);
+  font-size: var(--heli-font-size-sm);
+  font-weight: 700;
+  text-decoration: none;
+
+  transition:
+    opacity var(--heli-transition-fast),
+    color var(--heli-transition-fast);
+}
+
+.login-register__link:hover {
+  color: var(--heli-teal-600);
+}
+
+.login-register__link:active {
+  opacity: 0.65;
+}
+
+/* =====================================================
+   DECORACIÓN INFERIOR
+   NOTA: el alto es un valor FIJO en px (no vw, no vh, no
+   por breakpoint). Es justo por eso que el espacio con el
+   texto de "¿No tienes cuenta?" queda idéntico en
+   cualquier pantalla: ese espacio es simplemente
+   padding-bottom de .login-page (104px) menos este alto
+   (80px) = 24px, siempre, sin fórmulas relativas de por
+   medio. El ancho sí puede variar libremente con vw
+   porque el recorte a los lados no afecta ese cálculo.
+===================================================== */
+
+.login-decoration {
+  position: absolute;
+  left: 50%;
+  bottom: 0;
+  z-index: 1;
+
+  width: clamp(300px, 85vw, 420px);
+  height: 120px;
+  overflow: hidden;
+
+  transform: translateX(-50%);
+
+  pointer-events: none;
+}
+
+.login-decoration__image {
+  position: absolute;
+  top: 0;
+  left: 0;
+
+  width: 100%;
+  aspect-ratio: 1 / 1;
+
+  object-fit: contain;
+
+  opacity: 0.3;
+  filter: saturate(0.92);
+}
+
+/* =====================================================
+   MODO OSCURO
+===================================================== */
+
+body.heli-dark .login-decoration__image {
+  opacity: 0.24;
+}
+
+/* =====================================================
+   PANTALLAS BAJAS
+===================================================== */
+
+@media (max-height: 740px) {
+  .login-page {
+    align-items: flex-start;
+
+    padding-top:
+      calc(env(safe-area-inset-top) + 8px);
+  }
+
+  .login-brand {
+    margin-bottom: 18px;
+  }
+
+  .login-brand__logo {
+    width: 190px;
+
+    margin-bottom: 10px;
+  }
+
+  .login-brand__title {
+    font-size: 27px;
+  }
+
+  .login-brand__subtitle {
+    max-width: 330px;
+
+    font-size: 13px;
+  }
+
+  .login-form__forgot {
+    margin: 8px 0 16px;
+  }
+
+  .login-divider {
+    margin: 20px 0 12px;
+  }
+
+  .login-register {
+    margin-bottom: 16px;
+  }
+}
+
+/* =====================================================
+   PANTALLAS MUY PEQUEÑAS
+===================================================== */
+
+@media (max-width: 359px) {
+  .login-brand__logo {
+    width: 185px;
+  }
+
+  .login-brand__title {
+    font-size: 25px;
+  }
+
+  .login-brand__subtitle {
+    max-width: 300px;
+
+    font-size: 12.5px;
+  }
+}
+
+/* =====================================================
+   TABLET Y ESCRITORIO
+===================================================== */
+
+@media (min-width: 700px) {
+  .login-page__container {
+    padding:
+      var(--heli-space-7)
+      var(--heli-space-8)
+      var(--heli-space-7);
+
+    background:
+      rgba(255, 255, 255, 0.78);
+
+    border:
+      1px solid
+      rgba(255, 255, 255, 0.92);
+    border-radius:
+      var(--heli-radius-3xl);
+
+    box-shadow:
+      var(--heli-shadow-lg);
+
+    backdrop-filter: blur(20px);
+  }
+
+  .login-brand__logo {
+    width: 230px;
+  }
+
+  body.heli-dark .login-page__container {
+    background:
+      rgba(18, 32, 51, 0.84);
+
+    border-color:
+      var(--heli-border-light);
+  }
+}

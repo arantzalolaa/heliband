@@ -1,0 +1,285 @@
+/* =========================================================
+   HELIBAND — UTILIDADES
+========================================================= */
+
+/* Separación vertical */
+
+.heli-stack-1 {
+  display: flex;
+  flex-direction: column;
+  gap: var(--heli-space-1);
+}
+
+.heli-stack-2 {
+  display: flex;
+  flex-direction: column;
+  gap: var(--heli-space-2);
+}
+
+.heli-stack-3 {
+  display: flex;
+  flex-direction: column;
+  gap: var(--heli-space-3);
+}
+
+.heli-stack-4 {
+  display: flex;
+  flex-direction: column;
+  gap: var(--heli-space-4);
+}
+
+.heli-stack-5 {
+  display: flex;
+  flex-direction: column;
+  gap: var(--heli-space-5);
+}
+
+.heli-stack-6 {
+  display: flex;
+  flex-direction: column;
+  gap: var(--heli-space-6);
+}
+
+/* Filas */
+
+.heli-row {
+  display: flex;
+  align-items: center;
+}
+
+.heli-row--between {
+  justify-content: space-between;
+}
+
+.heli-row--start {
+  align-items: flex-start;
+}
+
+.heli-row--wrap {
+  flex-wrap: wrap;
+}
+
+.heli-gap-1 {
+  gap: var(--heli-space-1);
+}
+
+.heli-gap-2 {
+  gap: var(--heli-space-2);
+}
+
+.heli-gap-3 {
+  gap: var(--heli-space-3);
+}
+
+.heli-gap-4 {
+  gap: var(--heli-space-4);
+}
+
+.heli-gap-5 {
+  gap: var(--heli-space-5);
+}
+
+/* Grids */
+
+.heli-grid-2 {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--heli-space-3);
+}
+
+.heli-grid-3 {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--heli-space-3);
+}
+
+/* Anchos */
+
+.heli-w-full {
+  width: 100%;
+}
+
+.heli-flex-1 {
+  flex: 1;
+  min-width: 0;
+}
+
+/* Márgenes */
+
+.heli-mt-1 {
+  margin-top: var(--heli-space-1);
+}
+
+.heli-mt-2 {
+  margin-top: var(--heli-space-2);
+}
+
+.heli-mt-3 {
+  margin-top: var(--heli-space-3);
+}
+
+.heli-mt-4 {
+  margin-top: var(--heli-space-4);
+}
+
+.heli-mt-5 {
+  margin-top: var(--heli-space-5);
+}
+
+.heli-mt-6 {
+  margin-top: var(--heli-space-6);
+}
+
+.heli-mb-2 {
+  margin-bottom: var(--heli-space-2);
+}
+
+.heli-mb-3 {
+  margin-bottom: var(--heli-space-3);
+}
+
+.heli-mb-4 {
+  margin-bottom: var(--heli-space-4);
+}
+
+.heli-mb-5 {
+  margin-bottom: var(--heli-space-5);
+}
+
+.heli-mb-6 {
+  margin-bottom: var(--heli-space-6);
+}
+
+/* Texto */
+
+.heli-text-center {
+  text-align: center;
+}
+
+.heli-text-left {
+  text-align: left;
+}
+
+.heli-text-primary {
+  color: var(--heli-text-primary);
+}
+
+.heli-text-secondary {
+  color: var(--heli-text-secondary);
+}
+
+.heli-text-muted {
+  color: var(--heli-text-muted);
+}
+
+.heli-text-coral {
+  color: var(--heli-coral-600);
+}
+
+.heli-text-teal {
+  color: var(--heli-teal-700);
+}
+
+.heli-text-success {
+  color: var(--heli-success-dark);
+}
+
+.heli-text-danger {
+  color: var(--heli-danger-dark);
+}
+
+/* Visibilidad */
+
+.heli-hidden {
+  display: none !important;
+}
+
+.heli-visually-hidden {
+  position: absolute;
+
+  width: 1px;
+  height: 1px;
+
+  padding: 0;
+  margin: -1px;
+
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+
+  white-space: nowrap;
+  border: 0;
+}
+
+/* Truncar */
+
+.heli-truncate {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.heli-line-clamp-2 {
+  display: -webkit-box;
+  overflow: hidden;
+
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+}
+
+.heli-line-clamp-3 {
+  display: -webkit-box;
+  overflow: hidden;
+
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 3;
+}
+
+/* Iconos */
+
+.heli-icon-16 {
+  width: 16px;
+  height: 16px;
+}
+
+.heli-icon-20 {
+  width: 20px;
+  height: 20px;
+}
+
+.heli-icon-24 {
+  width: 24px;
+  height: 24px;
+}
+
+.heli-icon-28 {
+  width: 28px;
+  height: 28px;
+}
+
+/* Scroll */
+
+.heli-hide-scrollbar {
+  scrollbar-width: none;
+}
+
+.heli-hide-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+/* Responsive */
+
+@media (max-width: 359px) {
+  :root {
+    --heli-page-padding: 16px;
+  }
+
+  .heli-grid-2 {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (min-width: 700px) {
+  :root {
+    --heli-page-padding: 28px;
+  }
+}
