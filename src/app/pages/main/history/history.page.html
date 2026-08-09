@@ -1,13 +1,164 @@
-<ion-header [translucent]="true">
-  <ion-toolbar>
-    <ion-title>history</ion-title>
-  </ion-toolbar>
-</ion-header>
+<ion-content [fullscreen]="true" class="history-content">
+  <main class="history-page">
+    <div class="history-page__glow history-page__glow--top" aria-hidden="true"></div>
+    <div class="history-page__glow history-page__glow--side" aria-hidden="true"></div>
 
-<ion-content [fullscreen]="true">
-  <ion-header collapse="condense">
-    <ion-toolbar>
-      <ion-title size="large">history</ion-title>
-    </ion-toolbar>
-  </ion-header>
+    <div class="history-container">
+      <header class="history-header">
+        <div>
+          <h1>Historial</h1>
+          <p>Hábitos y tendencias de exposición</p>
+        </div>
+        <button
+          type="button"
+          class="calendar-button"
+          [attr.aria-label]="'Seleccionar fecha. Periodo actual: ' + data.title"
+          (click)="openCalendar()"
+        >
+          <ion-icon name="calendar-outline" aria-hidden="true"></ion-icon>
+        </button>
+      </header>
+
+      <div class="period-control" role="group" aria-label="Periodo del historial">
+        <button type="button" [class.period-control__button--active]="selectedPeriod === 'day'" [attr.aria-pressed]="selectedPeriod === 'day'" (click)="selectPeriod('day')">Día</button>
+        <button type="button" [class.period-control__button--active]="selectedPeriod === 'week'" [attr.aria-pressed]="selectedPeriod === 'week'" (click)="selectPeriod('week')">Semana</button>
+        <button type="button" [class.period-control__button--active]="selectedPeriod === 'month'" [attr.aria-pressed]="selectedPeriod === 'month'" (click)="selectPeriod('month')">Mes</button>
+      </div>
+
+      <section class="period-card" aria-labelledby="period-title">
+        <div class="period-card__heading">
+          <p class="section-kicker">Periodo seleccionado</p>
+          <h2 id="period-title">{{ data.title }}</h2>
+        </div>
+
+        @if (data.hasData) {
+          <div class="chart-selector" aria-label="Seleccionar gráfica">
+            <button type="button" aria-label="Ver gráfica anterior" (click)="showOtherChart()">
+              <ion-icon name="chevron-back-outline" aria-hidden="true"></ion-icon>
+            </button>
+            <h3 id="history-chart-title">{{ chartTitle }}</h3>
+            <button type="button" aria-label="Ver gráfica siguiente" (click)="showOtherChart()">
+              <ion-icon name="chevron-forward-outline" aria-hidden="true"></ion-icon>
+            </button>
+          </div>
+
+          <div class="chart-help-row">
+            <button
+              type="button"
+              class="chart-selector__help"
+              aria-label="Explicar esta gráfica"
+              [attr.aria-expanded]="isChartHelpOpen"
+              (click)="isChartHelpOpen = !isChartHelpOpen"
+            >
+              <ion-icon name="information-circle-outline" aria-hidden="true"></ion-icon>
+            </button>
+          </div>
+
+          @if (isChartHelpOpen) {
+            <p class="chart-explanation" role="status">{{ chartHelpText }}</p>
+          }
+
+          <app-history-chart [data]="data" [chartKind]="selectedChart"></app-history-chart>
+
+          @if (selectedChart === 'uv-variation') {
+            <div class="summary-grid" aria-label="Resumen de variación UV">
+              <article><span>UV promedio</span><strong>{{ data.averageUv | number: '1.1-1' }}</strong><small>Del periodo</small></article>
+              <article><span>Exposición alta</span><strong>{{ formatMinutes(data.accumulatedHighExposureMinutes) }}</strong><small>Tiempo acumulado</small></article>
+              <article><span>Nivel predominante</span><strong class="summary-grid__text">{{ getLevelLabel(data.predominantLevel) }}</strong><small>Más frecuente</small></article>
+            </div>
+          } @else {
+            <div class="summary-grid summary-grid--exposure" aria-label="Resumen de nivel de exposición">
+              <article><span>Exposición total</span><strong>{{ formatMinutes(data.totalExposureMinutes) }}</strong><small>Tiempo observado</small></article>
+              <article><span>Mayor exposición</span><strong class="summary-grid__text">{{ formatHighestWindow() }}</strong><small>Periodo continuo</small></article>
+              <article><span>Nivel predominante</span><strong class="summary-grid__text">{{ getLevelLabel(data.predominantLevel) }}</strong><small>Más frecuente</small></article>
+            </div>
+          }
+        } @else {
+          <div class="history-empty" role="status">
+            <ion-icon name="sunny-outline" aria-hidden="true"></ion-icon>
+            <h3>Aún no hay información para este periodo</h3>
+            <p>Conecta HeliBand; los datos nuevos y recuperados aparecerán aquí automáticamente.</p>
+          </div>
+        }
+      </section>
+
+      @if (data.hasData) {
+        <section class="history-section" aria-labelledby="daily-summary-title">
+          <div class="section-heading">
+            <p class="section-kicker">Tus hábitos</p>
+            <h2 id="daily-summary-title">{{ periodSummaryTitle }}</h2>
+          </div>
+          <div class="habit-grid">
+            <article>
+              <span aria-hidden="true"><ion-icon name="shield-checkmark-outline"></ion-icon></span>
+              <small>Protector aplicado</small>
+              <strong>{{ sunscreenSummary() }}</strong>
+            </article>
+            <article>
+              <span aria-hidden="true"><ion-icon name="time-outline"></ion-icon></span>
+              <small>Tiempo protegido</small>
+              <strong>{{ formatMinutes(data.protectedMinutes) }}</strong>
+            </article>
+            <article>
+              <span aria-hidden="true"><ion-icon name="sunny-outline"></ion-icon></span>
+              <small>Exposición sin protección</small>
+              <strong>{{ formatMinutes(data.unprotectedMinutes) }}</strong>
+            </article>
+          </div>
+        </section>
+
+        <section class="history-section" aria-labelledby="peak-moments-title">
+          <div class="section-heading">
+            <p class="section-kicker">Contexto temporal</p>
+            <h2 id="peak-moments-title">Momentos de mayor exposición</h2>
+          </div>
+          @if (data.peakMoments.length > 0) {
+            <div class="peak-table" role="table" aria-label="Momentos de mayor exposición">
+              <div class="peak-table__header" role="row">
+                <span role="columnheader">Hora</span><span role="columnheader">Nivel UV</span><span role="columnheader">UV</span>
+              </div>
+              @for (moment of data.peakMoments; track moment.id) {
+                <div class="peak-table__row" role="row">
+                  <time role="cell" [attr.datetime]="moment.measuredAt.toISOString()">{{ formatPeakMoment(moment) }}</time>
+                  <span role="cell" class="uv-level" [ngClass]="getLevelClass(moment.level)">{{ getLevelLabel(moment.level) }}</span>
+                  <strong role="cell">{{ moment.value | number: '1.1-1' }}</strong>
+                </div>
+              }
+            </div>
+          } @else {
+            <p class="peak-table-empty">No hubo momentos de exposición alta (UV 6 o superior) en este periodo.</p>
+          }
+        </section>
+
+        <aside class="personal-suggestion" aria-labelledby="suggestion-title">
+          <span aria-hidden="true"><ion-icon name="bulb-outline"></ion-icon></span>
+          <div>
+            <p class="section-kicker">Sugerencia personalizada</p>
+            <h2 id="suggestion-title">{{ suggestionTitle }}</h2>
+            <p>{{ data.personalizedSuggestion }}</p>
+          </div>
+        </aside>
+      }
+
+      @if (data.hasPendingData) {
+        <aside class="history-sync" role="status">
+          <ion-icon name="cloud-upload-outline" aria-hidden="true"></ion-icon>
+          <div><strong>Hay datos pendientes por sincronizar.</strong><span>Se conservarán en este teléfono mientras vuelve la conexión.</span></div>
+        </aside>
+      }
+    </div>
+  </main>
+
+  <ion-modal class="history-calendar-modal" [isOpen]="isCalendarOpen" (didDismiss)="closeCalendar()">
+    <ng-template>
+      <app-date-picker-sheet
+        [selectedDate]="selectedDate"
+        [minimumDate]="minimumDate"
+        [maximumDate]="maximumDate"
+        [enabledDates]="availableDates"
+        (cancelled)="closeCalendar()"
+        (dateConfirmed)="selectDate($event)"
+      ></app-date-picker-sheet>
+    </ng-template>
+  </ion-modal>
 </ion-content>

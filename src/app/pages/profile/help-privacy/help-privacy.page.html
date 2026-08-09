@@ -1,13 +1,154 @@
-<ion-header [translucent]="true">
-  <ion-toolbar>
-    <ion-title>help-privacy</ion-title>
-  </ion-toolbar>
-</ion-header>
+<ion-content [fullscreen]="true" class="settings-content">
+  <main class="settings-page">
+    <div class="settings-container">
+      <header class="settings-header">
+        <button
+          type="button"
+          aria-label="Regresar a Perfil"
+          (click)="goBack()"
+        >
+          <ion-icon name="arrow-back-outline"></ion-icon>
+        </button>
+        <div>
+          <h1>Ayuda y privacidad</h1>
+          <p>Soporte, datos y uso responsable</p>
+        </div>
+      </header>
 
-<ion-content [fullscreen]="true">
-  <ion-header collapse="condense">
-    <ion-toolbar>
-      <ion-title size="large">help-privacy</ion-title>
-    </ion-toolbar>
-  </ion-header>
+      <section class="settings-card support-card">
+        <span class="support-card__icon">
+          <ion-icon name="mail-outline"></ion-icon>
+        </span>
+        <div class="support-card__content">
+          <h2>¿Necesitas ayuda?</h2>
+          <p>
+            Envíanos los detalles y abriremos tu aplicación de correo con el
+            mensaje preparado. No incluyas contraseñas ni información sensible.
+          </p>
+
+          <form
+            class="support-form"
+            novalidate
+            (ngSubmit)="sendSupportMessage()"
+          >
+            <label for="supportSubject">Asunto</label>
+            <input
+              id="supportSubject"
+              name="supportSubject"
+              type="text"
+              maxlength="100"
+              enterkeyhint="next"
+              placeholder="¿En qué podemos ayudarte?"
+              [class.support-form__control--error]="supportSubjectError"
+              [attr.aria-invalid]="supportSubjectError ? 'true' : null"
+              [(ngModel)]="supportSubject"
+              (ngModelChange)="clearSupportSubjectError()"
+            />
+            @if (supportSubjectError) {
+              <small class="support-form__error" role="alert">{{ supportSubjectError }}</small>
+            }
+
+            <label for="supportMessage">Mensaje</label>
+            <textarea
+              id="supportMessage"
+              name="supportMessage"
+              rows="5"
+              maxlength="1500"
+              enterkeyhint="send"
+              placeholder="Cuéntanos qué ocurrió y qué esperabas que pasara."
+              [class.support-form__control--error]="supportMessageError"
+              [attr.aria-invalid]="supportMessageError ? 'true' : null"
+              [(ngModel)]="supportMessage"
+              (ngModelChange)="clearSupportMessageError()"
+            ></textarea>
+
+            @if (supportMessageError) {
+              <small class="support-form__error" role="alert">{{ supportMessageError }}</small>
+            }
+
+            <button type="submit">
+              <ion-icon name="send-outline" aria-hidden="true"></ion-icon>
+              Enviar mensaje
+            </button>
+          </form>
+        </div>
+      </section>
+
+      <section class="settings-card">
+        <div class="settings-section-heading">
+          <h2>Privacidad y permisos</h2>
+          <p>Qué usa HeliBand y con qué finalidad.</p>
+        </div>
+
+        <div class="privacy-row">
+          <ion-icon name="lock-closed-outline"></ion-icon>
+          <div>
+            <strong>Cuenta y perfil</strong>
+            <p>
+              Tus datos de cuenta y preferencias se guardan de forma protegida
+              y solo están disponibles después de iniciar sesión.
+            </p>
+          </div>
+        </div>
+
+        <div class="privacy-row">
+          <ion-icon name="camera-outline"></ion-icon>
+          <div>
+            <strong>Cámara y fotografías</strong>
+            <p>
+              Tú decides cuándo agregar una foto de perfil. La imagen del
+              análisis orientativo se procesa temporalmente y no se conserva.
+            </p>
+          </div>
+        </div>
+
+        <div class="privacy-row">
+          <ion-icon name="bluetooth-outline"></ion-icon>
+          <div>
+            <strong>Bluetooth</strong>
+            <p>
+              Se utiliza para conectar la pulsera y recibir lecturas UV
+              ambientales; no mide una dosis corporal exacta.
+            </p>
+          </div>
+        </div>
+
+        <div class="privacy-row">
+          <ion-icon name="notifications-outline"></ion-icon>
+          <div>
+            <strong>Notificaciones</strong>
+            <p>
+              Solo se solicitan cuando las activas y puedes elegir cada tipo
+              de alerta desde Preferencias.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <section class="settings-card responsible-card">
+        <ion-icon name="information-circle-outline"></ion-icon>
+        <div>
+          <h2>Uso responsable</h2>
+          <p>
+            HeliBand ofrece orientación general de protección solar. No es
+            una herramienta médica, no diagnostica enfermedades ni sustituye
+            la valoración de un profesional.
+          </p>
+        </div>
+      </section>
+
+      <section class="settings-card legal-card">
+        <div class="settings-section-heading">
+          <h2>Información legal</h2>
+        </div>
+        <p>
+          El aviso de privacidad y los términos legales definitivos están
+          pendientes de revisión y publicación. Esta sección ofrece un resumen
+          informativo y no sustituye esos documentos.
+        </p>
+      </section>
+
+      <p class="help-version">HeliBand · Versión 1.0.0</p>
+    </div>
+  </main>
 </ion-content>

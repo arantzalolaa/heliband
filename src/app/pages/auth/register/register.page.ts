@@ -15,7 +15,8 @@ import {
   IonIcon,
   IonInput,
   IonSpinner,
-  ToastController, IonHeader, IonToolbar } from '@ionic/angular/standalone';
+  ToastController,
+} from '@ionic/angular/standalone';
 
 import { addIcons } from 'ionicons';
 import {
@@ -27,9 +28,10 @@ import {
   personOutline,
 } from 'ionicons/icons';
 
-import { FirebaseError } from 'firebase/app';
+import { FirebaseError } from '@angular/fire/app';
 
 import { AuthService } from '../../../core/services/auth';
+import { KeyboardUxService } from '../../../core/services/keyboard-ux';
 
 interface RegisterForm {
   fullName: FormControl<string>;
@@ -44,7 +46,7 @@ interface RegisterForm {
   templateUrl: './register.page.html',
   styleUrls: ['./register.page.scss'],
   standalone: true,
-  imports: [IonToolbar, IonHeader, 
+  imports: [
     CommonModule,
     ReactiveFormsModule,
     RouterLink,
@@ -61,6 +63,7 @@ export class RegisterPage {
   private readonly router = inject(Router);
   private readonly toastController = inject(ToastController);
   private readonly alertController = inject(AlertController);
+  private readonly keyboardUx = inject(KeyboardUxService);
 
   showPassword = false;
   showConfirmPassword = false;
@@ -197,6 +200,8 @@ export class RegisterPage {
         password,
       });
 
+      await this.keyboardUx.dismiss();
+
       await this.showSuccessAlert();
 
       await this.router.navigateByUrl('/login', {
@@ -247,10 +252,13 @@ export class RegisterPage {
       message,
       duration: 3500,
       position: 'top',
+      positionAnchor: 'heli-toast-safe-anchor',
       color,
+      cssClass: 'heli-toast',
       buttons: [
         {
-          text: 'Cerrar',
+          icon: 'close-outline',
+          side: 'end',
           role: 'cancel',
         },
       ],

@@ -20,8 +20,13 @@
 
       <header class="login-brand">
         <img
-          class="login-brand__logo"
+          class="login-brand__logo heli-brand-logo--light"
           src="assets/images/heliband-logo-stacked.png"
+          alt="HeliBand"
+        />
+        <img
+          class="login-brand__logo heli-brand-logo--dark"
+          src="assets/images/heliband-logo-stacked-dark.png"
           alt="HeliBand"
         />
 
@@ -54,6 +59,7 @@
             leadingIcon="mail-outline"
             autocomplete="email"
             inputMode="email"
+            [enterKeyHint]="'next'"
             [errorMessage]="emailError"
             [(ngModel)]="email"
             (ngModelChange)="clearEmailError()"
@@ -66,13 +72,23 @@
             placeholder="Ingresa tu contraseña"
             leadingIcon="lock-closed-outline"
             autocomplete="current-password"
+            [enterKeyHint]="'done'"
             [errorMessage]="passwordError"
             [(ngModel)]="password"
             (ngModelChange)="clearPasswordError()"
           ></app-heli-input>
         </div>
 
-        <div class="login-form__forgot">
+        <div class="login-form__options">
+          <label class="remember-option">
+            <input
+              type="checkbox"
+              name="rememberMe"
+              [(ngModel)]="rememberMe"
+            />
+            <span>Recordarme</span>
+          </label>
+
           <a
             class="login-form__forgot-link"
             routerLink="/forgot-password"

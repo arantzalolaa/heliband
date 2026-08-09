@@ -70,6 +70,8 @@ export class HeliInputComponent
 
   name = input('');
 
+  enterKeyHint = input<'next' | 'done' | 'send' | 'go' | 'search' | 'enter'>('enter');
+
   value = '';
 
   isDisabled = false;
@@ -150,5 +152,10 @@ export class HeliInputComponent
   togglePasswordVisibility(): void {
     this.passwordVisible =
       !this.passwordVisible;
+  }
+
+  focus(): void {
+    const element = document.getElementById(this.name());
+    if (element instanceof HTMLInputElement) element.focus();
   }
 }

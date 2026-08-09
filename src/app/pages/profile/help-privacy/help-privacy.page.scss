@@ -1,0 +1,158 @@
+@use '../settings-page';
+
+.support-card {
+  display: grid;
+  grid-template-columns: 48px minmax(0, 1fr);
+  gap: 14px;
+  background:
+    linear-gradient(
+      135deg,
+      var(--heli-coral-50),
+      var(--heli-surface)
+    );
+}
+
+.support-card__content {
+  min-width: 0;
+}
+
+.support-card__icon {
+  display: grid;
+  width: 46px;
+  height: 46px;
+  place-items: center;
+  color: var(--heli-coral-700);
+  background: var(--heli-surface);
+  border-radius: 15px;
+}
+
+.support-card h2,
+.responsible-card h2 {
+  margin: 0;
+  color: var(--heli-text-primary);
+  font-family: var(--heli-font-display);
+  font-size: 15px;
+}
+
+.support-card p,
+.responsible-card p,
+.legal-card > p,
+.privacy-row p {
+  margin: 6px 0 0;
+  color: var(--heli-text-secondary);
+  font-size: 11.5px;
+  line-height: 1.55;
+}
+
+.support-form {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  margin-top: 16px;
+}
+
+.support-form label {
+  margin-top: 5px;
+  color: var(--heli-text-primary);
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.support-form input,
+.support-form textarea {
+  width: 100%;
+  padding: 13px 14px;
+  color: var(--heli-text-primary);
+  background: var(--heli-surface);
+  border: 1px solid var(--heli-border-medium);
+  border-radius: 14px;
+  outline: 0;
+  font: inherit;
+  font-size: 13px;
+  transition:
+    border-color var(--heli-transition-fast),
+    box-shadow var(--heli-transition-fast);
+}
+
+.support-form textarea {
+  min-height: 118px;
+  resize: vertical;
+  line-height: 1.5;
+}
+
+.support-form input:focus,
+.support-form textarea:focus {
+  border-color: var(--heli-border-focus);
+  box-shadow: 0 0 0 4px rgba(0, 180, 200, 0.09);
+}
+
+.support-form .support-form__control--error {
+  border-color: var(--heli-danger);
+  box-shadow: 0 0 0 4px color-mix(in srgb, var(--heli-danger) 10%, transparent);
+}
+
+.support-form input::placeholder,
+.support-form textarea::placeholder {
+  color: var(--heli-text-muted);
+}
+
+.support-form button {
+  display: inline-flex;
+  min-height: 48px;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  margin-top: 7px;
+  color: #ffffff;
+  background: var(--heli-gradient-primary);
+  border: 0;
+  border-radius: 14px;
+  box-shadow: var(--heli-shadow-coral);
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.support-form__error {
+  color: var(--heli-danger-dark);
+  font-size: 10.5px;
+}
+
+.privacy-row {
+  display: grid;
+  grid-template-columns: 28px minmax(0, 1fr);
+  gap: 10px;
+  padding: 14px 0;
+  border-bottom: 1px solid var(--heli-border-light);
+}
+
+.privacy-row:last-child {
+  border-bottom: 0;
+}
+
+.privacy-row > ion-icon {
+  margin-top: 2px;
+  color: var(--heli-teal-700);
+  font-size: 20px;
+}
+
+.privacy-row strong {
+  color: var(--heli-text-primary);
+  font-size: 12.5px;
+}
+
+.responsible-card {
+  display: grid;
+  grid-template-columns: 28px minmax(0, 1fr);
+  gap: 10px;
+}
+
+.responsible-card > ion-icon {
+  color: var(--heli-teal-700);
+  font-size: 22px;
+}
+
+.help-version {
+  color: var(--heli-text-muted);
+  font-size: 10.5px;
+  text-align: center;
+}

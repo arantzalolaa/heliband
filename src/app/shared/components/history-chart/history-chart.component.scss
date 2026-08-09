@@ -1,0 +1,53 @@
+:host { display: block; }
+
+.chart-axis-title { position: absolute; z-index: 2; top: 1px; left: 0; width: 29px; color: var(--heli-text-secondary); font-size: 9px; font-weight: 700; line-height: 1.1; text-align: center; }
+
+.uv-chart { position: relative; min-width: 0; }
+.uv-chart__plot { position: relative; height: 210px; margin-left: 34px; }
+.uv-chart__plot svg { display: block; width: 100%; height: 100%; overflow: visible; pointer-events: none; }
+.uv-chart__grid line { stroke: var(--heli-border-light); stroke-width: 1; vector-effect: non-scaling-stroke; }
+.uv-chart__line { fill: none; stroke: var(--heli-coral-500); stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; vector-effect: non-scaling-stroke; }
+.uv-chart__y-axis { position: absolute; z-index: 1; top: 20px; display: flex; width: 29px; height: 168px; flex-direction: column; justify-content: space-between; color: var(--heli-text-muted); font-size: 8px; font-variant-numeric: tabular-nums; text-align: center; }
+
+.chart-point { position: absolute; z-index: 3; display: grid; width: 38px; height: 38px; padding: 0; place-items: center; background: transparent; border: 0; border-radius: 50%; transform: translate(-50%, -50%); }
+.chart-point span { width: 8px; height: 8px; background: var(--heli-surface); border: 2.5px solid var(--heli-coral-500); border-radius: 50%; box-shadow: 0 0 0 2px rgba(255, 106, 77, 0.08); transition: width var(--heli-transition-fast), height var(--heli-transition-fast), box-shadow var(--heli-transition-fast); }
+.chart-point:hover span,
+.chart-point:focus-visible span,
+.chart-point--selected span { width: 11px; height: 11px; box-shadow: 0 0 0 5px rgba(255, 106, 77, 0.14); }
+
+.chart-tooltip { position: absolute; z-index: 5; top: 9px; width: min(220px, 72%); padding: 10px 11px; color: var(--heli-text-primary); background: var(--heli-surface); border: 1px solid var(--heli-border-medium); border-radius: 12px; box-shadow: var(--heli-shadow-md); transform: translateX(-50%); }
+.chart-tooltip strong,
+.chart-tooltip span { display: block; }
+.chart-tooltip strong { font-family: var(--heli-font-display); font-size: 12px; }
+.chart-tooltip span { margin-top: 2px; color: var(--heli-coral-700); font-size: 10px; font-weight: 700; }
+.chart-tooltip p { margin: 5px 0 0; color: var(--heli-text-secondary); font-size: 9px; line-height: 1.35; }
+
+.uv-chart__x-labels { position: relative; height: 18px; margin: -13px 10px 0 45px; color: var(--heli-text-muted); font-size: 8px; font-weight: 650; }
+.uv-chart__x-labels span { position: absolute; transform: translateX(-50%); white-space: nowrap; }
+.uv-chart__x-labels .uv-chart__x-label--start { transform: none; }
+.uv-chart__x-labels .uv-chart__x-label--end { transform: translateX(-100%); }
+.horizontal-axis-title { margin-top: 2px; color: var(--heli-text-secondary); font-size: 10px; font-weight: 700; text-align: center; }
+.chart-help { margin: 9px 0 0; color: var(--heli-text-muted); font-size: 9px; line-height: 1.4; text-align: center; }
+.exposure-chart { padding: 20px 0 8px; }
+.exposure-chart__plot { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); align-items: end; gap: 10px; min-height: 210px; padding: 10px 8px 0; border-bottom: 1px solid var(--heli-border-medium); }
+.exposure-bar { display: grid; min-width: 0; justify-items: center; }
+.exposure-bar > strong { margin-bottom: 7px; color: var(--heli-text-secondary); font-size: 9px; font-variant-numeric: tabular-nums; }
+.exposure-bar > div { display: flex; width: min(42px, 78%); height: 152px; align-items: flex-end; overflow: hidden; background: var(--heli-surface-muted); border: 1px solid var(--heli-border-light); border-radius: 13px 13px 5px 5px; }
+.exposure-bar > div span { display: block; width: 100%; min-height: 4px; border-radius: 12px 12px 4px 4px; transition: height var(--heli-transition-normal); }
+.exposure-bar > small { margin-top: 8px; color: var(--heli-text-secondary); font-size: 8px; font-weight: 750; text-align: center; }
+.exposure-bar--low > div span { background: var(--heli-uv-low); }
+.exposure-bar--moderate > div span { background: var(--heli-uv-moderate); }
+.exposure-bar--high > div span { background: var(--heli-uv-high); }
+.exposure-bar--very-high > div span { background: linear-gradient(180deg, var(--heli-uv-extreme), var(--heli-uv-very-high)); }
+.exposure-chart__empty { margin: 14px 0 0; color: var(--heli-text-muted); font-size: 10px; line-height: 1.45; text-align: center; }
+.sr-only { position: absolute; width: 1px; height: 1px; padding: 0; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0; }
+button:focus-visible { outline: 3px solid rgba(0, 180, 200, 0.24); outline-offset: 2px; }
+
+@media (max-width: 420px) {
+  .uv-chart__plot { height: 195px; margin-left: 30px; }
+  .uv-chart__x-labels { margin-left: 41px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { transition-duration: 0.01ms !important; }
+}

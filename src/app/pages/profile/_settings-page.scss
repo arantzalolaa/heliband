@@ -1,0 +1,118 @@
+:host {
+  display: block;
+  min-height: 100%;
+}
+
+.settings-content {
+  --background: var(--heli-background);
+}
+
+.settings-page {
+  min-height: 100%;
+  padding:
+    calc(var(--heli-safe-area-top) + 28px)
+    var(--heli-page-padding)
+    calc(var(--heli-safe-area-bottom) + 34px);
+  background: var(--heli-gradient-page);
+}
+
+.settings-container {
+  width: 100%;
+  max-width: 680px;
+  margin: 0 auto;
+}
+
+.settings-header {
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+  margin-bottom: 22px;
+}
+
+.settings-header > div {
+  min-width: 0;
+  padding-top: 1px;
+}
+
+.settings-header > button {
+  display: grid;
+  flex: 0 0 43px;
+  width: 43px;
+  height: 43px;
+  place-items: center;
+  padding: 0;
+  color: var(--heli-text-primary);
+  background: var(--heli-surface);
+  border: 1px solid var(--heli-border-light);
+  border-radius: 14px;
+  box-shadow: var(--heli-shadow-sm);
+}
+
+.settings-header h1 {
+  margin: 0;
+  color: var(--heli-text-primary);
+  font-family: var(--heli-font-display);
+  font-size: 28px;
+  font-weight: 700;
+  line-height: 1.05;
+  letter-spacing: -0.5px;
+}
+
+.settings-header p,
+.settings-section-heading p {
+  margin: 4px 0 0;
+  color: var(--heli-text-muted);
+  font-size: 11.5px;
+}
+
+.settings-card,
+.settings-state {
+  margin-bottom: 16px;
+  padding: 18px;
+  color: var(--heli-text-secondary);
+  background: var(--heli-surface);
+  border: 1px solid var(--heli-border-light);
+  border-radius: 22px;
+  box-shadow: var(--heli-shadow-sm);
+}
+
+.settings-section-heading {
+  margin: 2px 0 14px;
+}
+
+.settings-section-heading h2 {
+  margin: 0;
+  color: var(--heli-text-primary);
+  font-family: var(--heli-font-display);
+  font-size: 15px;
+}
+
+.settings-error {
+  margin: 0 0 14px;
+  padding: 12px 14px;
+  color: var(--heli-danger-dark);
+  background: var(--heli-danger-soft);
+  border-radius: 14px;
+  font-size: 12px;
+}
+
+.settings-primary-action {
+  width: 100%;
+  min-height: 52px;
+  color: #ffffff;
+  background: var(--heli-gradient-primary);
+  border: 0;
+  border-radius: 15px;
+  box-shadow: var(--heli-shadow-coral);
+  font-weight: 700;
+}
+
+.settings-primary-action:disabled {
+  opacity: 0.55;
+}
+
+@media (max-width: 359px) {
+  .settings-page {
+    padding-inline: 15px;
+  }
+}

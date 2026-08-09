@@ -1,13 +1,370 @@
-<ion-header [translucent]="true">
-  <ion-toolbar>
-    <ion-title>profile</ion-title>
-  </ion-toolbar>
-</ion-header>
+<ion-content
+  [fullscreen]="true"
+  class="profile-content"
+>
+  <main class="profile-page">
+    <div
+      class="profile-page__glow profile-page__glow--top"
+      aria-hidden="true"
+    ></div>
 
-<ion-content [fullscreen]="true">
-  <ion-header collapse="condense">
-    <ion-toolbar>
-      <ion-title size="large">profile</ion-title>
-    </ion-toolbar>
-  </ion-header>
+    <div
+      class="profile-page__glow profile-page__glow--side"
+      aria-hidden="true"
+    ></div>
+
+    <div class="profile-container">
+      <header class="profile-header">
+        <h1 class="profile-header__title">
+          Perfil
+        </h1>
+
+        <p class="profile-header__subtitle">
+          Cuenta y configuración
+        </p>
+      </header>
+
+      @if (profile$ | async; as profile) {
+        <!-- Cuenta -->
+
+        <section class="profile-user-card">
+          <div
+            class="profile-user-card__decoration"
+            aria-hidden="true"
+          >
+            <img
+              src="assets/images/heliband-symbol.png"
+              alt=""
+            />
+          </div>
+
+          <a
+            class="profile-user-card__edit"
+            routerLink="/edit-profile"
+            aria-label="Editar información del perfil"
+          >
+            <ion-icon
+              name="create-outline"
+              aria-hidden="true"
+            ></ion-icon>
+          </a>
+
+          <div class="profile-avatar">
+            @if (profile.photoUrl) {
+              <img
+                [src]="profile.photoUrl"
+                alt="Foto de perfil"
+              />
+            } @else {
+              {{ getInitials(profile.fullName) }}
+            }
+          </div>
+
+          <div class="profile-user-card__information">
+            <h2 class="profile-user-card__name">
+              {{ profile.fullName }}
+            </h2>
+
+            <p class="profile-user-card__email">
+              {{ profile.email }}
+            </p>
+
+            <div
+              class="profile-verification"
+              [class.profile-verification--pending]="
+                !profile.emailVerified
+              "
+            >
+              <ion-icon
+                name="shield-checkmark-outline"
+                aria-hidden="true"
+              ></ion-icon>
+
+              <span>
+                {{
+                  profile.emailVerified
+                    ? 'Correo verificado'
+                    : 'Correo pendiente de verificar'
+                }}
+              </span>
+            </div>
+          </div>
+        </section>
+
+        <!-- Protección solar -->
+
+        <section class="profile-section">
+          <div class="profile-section__heading">
+            <div>
+              <h2 class="profile-section__title">
+                Protección solar
+              </h2>
+
+              <p class="profile-section__subtitle">
+                Tu información personal de protección
+              </p>
+            </div>
+
+            <div
+              class="profile-section__icon profile-section__icon--sun"
+              aria-hidden="true"
+            >
+              <ion-icon
+                name="sunny-outline"
+              ></ion-icon>
+            </div>
+          </div>
+
+          <div class="profile-protection-data">
+            <!-- Tipo de piel -->
+
+            <div class="profile-protection-row">
+              <div class="profile-protection-row__information">
+                <span class="profile-protection-row__label">
+                  Tipo de piel
+                </span>
+
+                <strong class="profile-protection-row__value">
+                  {{ getSkinTypeLabel(profile.skinType) }}
+                </strong>
+
+                <small>
+                  Resultado orientativo del análisis
+                </small>
+              </div>
+
+              <div class="profile-protection-row__actions">
+                <a
+                  class="profile-protection-row__action profile-protection-row__action--analysis"
+                  routerLink="/skin-analysis"
+                >
+                  <ion-icon
+                    name="sparkles-outline"
+                    aria-hidden="true"
+                  ></ion-icon>
+
+                  <span>
+                    {{ profile.skinType ? 'Repetir' : 'Analizar' }}
+                  </span>
+                </a>
+
+                @if (profile.skinType) {
+                  <button
+                    class="profile-protection-row__adjust"
+                    type="button"
+                    [disabled]="isUpdatingSkinType"
+                    (click)="openSkinTypeSelector(profile.skinType)"
+                  >
+                    Ajustar
+                  </button>
+                }
+              </div>
+            </div>
+
+            <div
+              class="profile-protection-data__divider"
+              aria-hidden="true"
+            ></div>
+
+            <!-- FPS -->
+
+            <div class="profile-protection-row">
+              <div class="profile-protection-row__information">
+                <span class="profile-protection-row__label">
+                  Protector habitual
+                </span>
+
+                <strong class="profile-protection-row__value">
+                  {{ getSpfLabel(profile.habitualSpf) }}
+                </strong>
+
+                <small>
+                  El FPS que utilizas normalmente
+                </small>
+              </div>
+
+              <button
+                class="profile-protection-row__action profile-protection-row__action--spf"
+                type="button"
+                [disabled]="isUpdatingSpf"
+                (click)="openSpfSelector(profile.habitualSpf)"
+              >
+                <ion-icon
+                  name="pencil-outline"
+                  aria-hidden="true"
+                ></ion-icon>
+
+                <span>
+                  {{
+                    isUpdatingSpf
+                      ? 'Guardando'
+                      : 'Cambiar'
+                  }}
+                </span>
+              </button>
+            </div>
+          </div>
+
+          <div class="profile-protection-note">
+            El fototipo se obtiene con el análisis orientativo de HeliBand y
+            podrás ajustarlo si el resultado no te representa.
+          </div>
+        </section>
+
+        <!-- Preferencias -->
+
+        <section class="profile-section">
+          <div class="profile-section__heading">
+            <div>
+              <h2 class="profile-section__title">
+                Preferencias
+              </h2>
+
+              <p class="profile-section__subtitle">
+                Adapta la aplicación a tus necesidades
+              </p>
+            </div>
+          </div>
+
+          <div class="profile-menu">
+            <a
+              class="profile-menu__item"
+              routerLink="/notification-settings"
+            >
+              <span
+                class="profile-menu__icon profile-menu__icon--orange"
+              >
+                <ion-icon
+                  name="notifications-outline"
+                  aria-hidden="true"
+                ></ion-icon>
+              </span>
+
+              <span class="profile-menu__information">
+                <strong>
+                  Notificaciones
+                </strong>
+
+                <small>
+                  Alertas UV, protector y recordatorios
+                </small>
+              </span>
+
+              <ion-icon
+                class="profile-menu__arrow"
+                name="chevron-forward-outline"
+                aria-hidden="true"
+              ></ion-icon>
+            </a>
+
+            <a
+              class="profile-menu__item"
+              routerLink="/appearance"
+            >
+              <span
+                class="profile-menu__icon profile-menu__icon--purple"
+              >
+                <ion-icon
+                  name="color-palette-outline"
+                  aria-hidden="true"
+                ></ion-icon>
+              </span>
+
+              <span class="profile-menu__information">
+                <strong>
+                  Apariencia
+                </strong>
+
+                <small>
+                  Tema y preferencias visuales
+                </small>
+              </span>
+
+              <ion-icon
+                class="profile-menu__arrow"
+                name="chevron-forward-outline"
+                aria-hidden="true"
+              ></ion-icon>
+            </a>
+          </div>
+        </section>
+
+        <!-- Ayuda -->
+
+        <section class="profile-section">
+          <div class="profile-menu">
+            <a
+              class="profile-menu__item"
+              routerLink="/help-privacy"
+            >
+              <span
+                class="profile-menu__icon profile-menu__icon--gray"
+              >
+                <ion-icon
+                  name="help-circle-outline"
+                  aria-hidden="true"
+                ></ion-icon>
+              </span>
+
+              <span class="profile-menu__information">
+                <strong>
+                  Ayuda y privacidad
+                </strong>
+
+                <small>
+                  Soporte, términos y aviso de privacidad
+                </small>
+              </span>
+
+              <ion-icon
+                class="profile-menu__arrow"
+                name="chevron-forward-outline"
+                aria-hidden="true"
+              ></ion-icon>
+            </a>
+          </div>
+        </section>
+
+        <button
+          class="profile-logout"
+          type="button"
+          [disabled]="isLoggingOut"
+          (click)="confirmLogout()"
+        >
+          <ion-icon
+            name="log-out-outline"
+            aria-hidden="true"
+          ></ion-icon>
+
+          <span>
+            {{
+              isLoggingOut
+                ? 'Cerrando sesión...'
+                : 'Cerrar sesión'
+            }}
+          </span>
+        </button>
+
+        <p class="profile-version">
+          HeliBand · Versión 1.0.0
+        </p>
+      } @else {
+        <section class="profile-loading">
+          <div
+            class="profile-loading__avatar"
+            aria-hidden="true"
+          ></div>
+
+          <div class="profile-loading__lines">
+            <span></span>
+            <span></span>
+          </div>
+
+          <p>
+            Cargando tu perfil...
+          </p>
+        </section>
+      }
+    </div>
+  </main>
 </ion-content>

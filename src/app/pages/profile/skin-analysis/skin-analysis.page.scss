@@ -1,0 +1,509 @@
+:host {
+  display: block;
+  min-height: 100%;
+}
+
+.skin-analysis-content {
+  --background: var(--heli-background);
+}
+
+.skin-analysis-page {
+  min-height: 100%;
+  padding:
+    calc(var(--heli-safe-area-top) + 32px)
+    var(--heli-page-padding)
+    calc(var(--heli-safe-area-bottom) + var(--heli-space-8));
+
+  background: var(--heli-gradient-page);
+}
+
+.skin-analysis-container {
+  width: 100%;
+  max-width: var(--heli-content-max-width);
+  margin: 0 auto;
+}
+
+.skin-analysis-header {
+  display: flex;
+  align-items: center;
+  gap: var(--heli-space-3);
+  margin-bottom: var(--heli-space-6);
+}
+
+.skin-analysis-header__back {
+  display: grid;
+  flex: 0 0 44px;
+  width: 44px;
+  height: 44px;
+  place-items: center;
+  padding: 0;
+
+  color: var(--heli-text-primary);
+  background: var(--heli-surface);
+  border: 1px solid var(--heli-border-light);
+  border-radius: var(--heli-radius-md);
+  box-shadow: var(--heli-shadow-xs);
+}
+
+.skin-analysis-header__back:focus-visible,
+.skin-analysis-option:focus-visible {
+  outline: 3px solid var(--heli-teal-100);
+  outline-offset: 3px;
+}
+
+.skin-analysis-header__back:disabled {
+  opacity: 0.5;
+}
+
+.skin-analysis-header__back ion-icon {
+  width: 22px;
+  height: 22px;
+}
+
+.skin-analysis-header__eyebrow {
+  margin: 0 0 var(--heli-space-1);
+  color: var(--heli-teal-700);
+  font-family: var(--heli-font-body);
+  font-size: var(--heli-font-size-2xs);
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.skin-analysis-header h1 {
+  margin: 0;
+  color: var(--heli-text-primary);
+  font-family: var(--heli-font-display);
+  font-size: clamp(
+    var(--heli-font-size-2xl),
+    7vw,
+    var(--heli-font-size-3xl)
+  );
+  font-weight: 700;
+  line-height: 1.15;
+}
+
+.skin-analysis-view {
+  animation: skin-analysis-enter var(--heli-transition-normal);
+}
+
+.skin-analysis-intro app-heli-card,
+.skin-analysis-questionnaire app-heli-card {
+  display: block;
+}
+
+.skin-analysis-intro__icon,
+.skin-analysis-state__icon {
+  display: grid;
+  width: 58px;
+  height: 58px;
+  place-items: center;
+  margin-bottom: var(--heli-space-5);
+
+  color: var(--heli-teal-700);
+  background: var(--heli-teal-50);
+  border: 1px solid var(--heli-teal-100);
+  border-radius: var(--heli-radius-lg);
+}
+
+.skin-analysis-intro__icon ion-icon,
+.skin-analysis-state__icon ion-icon {
+  width: 28px;
+  height: 28px;
+}
+
+.skin-analysis-kicker {
+  margin: 0 0 var(--heli-space-2);
+  color: var(--heli-teal-700);
+  font-family: var(--heli-font-body);
+  font-size: var(--heli-font-size-xs);
+  font-weight: 700;
+}
+
+.skin-analysis-view h2 {
+  margin: 0;
+  color: var(--heli-text-primary);
+  font-family: var(--heli-font-display);
+  font-size: clamp(
+    var(--heli-font-size-xl),
+    6vw,
+    var(--heli-font-size-2xl)
+  );
+  font-weight: 650;
+  line-height: 1.3;
+}
+
+.skin-analysis-copy,
+.skin-analysis-state > p,
+.skin-analysis-result > p {
+  margin: var(--heli-space-3) 0 0;
+  color: var(--heli-text-secondary);
+  font-family: var(--heli-font-body);
+  font-size: var(--heli-font-size-sm);
+  line-height: 1.65;
+}
+
+.skin-analysis-notice {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--heli-space-3);
+  margin-top: var(--heli-space-5);
+  padding: var(--heli-space-4);
+
+  color: var(--heli-text-secondary);
+  background: var(--heli-surface-muted);
+  border: 1px solid var(--heli-border-light);
+  border-radius: var(--heli-radius-md);
+}
+
+.skin-analysis-notice ion-icon {
+  flex: 0 0 21px;
+  width: 21px;
+  height: 21px;
+  color: var(--heli-teal-700);
+}
+
+.skin-analysis-notice p {
+  margin: 0;
+  font-family: var(--heli-font-body);
+  font-size: var(--heli-font-size-xs);
+  line-height: 1.55;
+}
+
+.skin-analysis-progress {
+  margin-bottom: var(--heli-space-4);
+}
+
+.skin-analysis-progress__labels {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--heli-space-3);
+  margin-bottom: var(--heli-space-2);
+
+  color: var(--heli-text-secondary);
+  font-family: var(--heli-font-body);
+  font-size: var(--heli-font-size-xs);
+}
+
+.skin-analysis-progress__labels strong {
+  color: var(--heli-teal-700);
+  font-weight: 700;
+}
+
+.skin-analysis-progress__track {
+  overflow: hidden;
+  height: 8px;
+  background: var(--heli-surface-muted);
+  border: 1px solid var(--heli-border-light);
+  border-radius: var(--heli-radius-round);
+}
+
+.skin-analysis-progress__track span {
+  display: block;
+  height: 100%;
+  background: var(--heli-gradient-teal);
+  border-radius: inherit;
+  transition: width var(--heli-transition-normal);
+}
+
+.skin-analysis-question__help {
+  margin: var(--heli-space-2) 0 0;
+  color: var(--heli-text-muted);
+  font-family: var(--heli-font-body);
+  font-size: var(--heli-font-size-xs);
+  line-height: 1.5;
+}
+
+.skin-analysis-options {
+  display: grid;
+  gap: var(--heli-space-2);
+  margin-top: var(--heli-space-5);
+}
+
+.skin-analysis-option {
+  display: grid;
+  width: 100%;
+  min-height: 54px;
+  grid-template-columns: minmax(0, 1fr) 24px;
+  align-items: center;
+  gap: var(--heli-space-3);
+  padding: var(--heli-space-3) var(--heli-space-4);
+
+  color: var(--heli-text-primary);
+  background: var(--heli-surface);
+  border: 1px solid var(--heli-border-medium);
+  border-radius: var(--heli-radius-md);
+
+  font-family: var(--heli-font-body);
+  font-size: var(--heli-font-size-sm);
+  line-height: 1.45;
+  text-align: left;
+  transition:
+    border-color var(--heli-transition-fast),
+    background var(--heli-transition-fast),
+    transform var(--heli-transition-fast);
+}
+
+.skin-analysis-option:active {
+  transform: scale(0.99);
+}
+
+.skin-analysis-option--selected {
+  color: var(--heli-teal-700);
+  background: var(--heli-teal-50);
+  border-color: var(--heli-teal-500);
+  box-shadow: 0 0 0 2px var(--heli-teal-100);
+  font-weight: 650;
+}
+
+.skin-analysis-option__indicator {
+  display: grid;
+  width: 24px;
+  height: 24px;
+  place-items: center;
+  border: 1.5px solid var(--heli-border-medium);
+  border-radius: var(--heli-radius-round);
+}
+
+.skin-analysis-option--selected
+  .skin-analysis-option__indicator {
+  color: var(--heli-teal-700);
+  background: var(--heli-surface);
+  border-color: var(--heli-teal-500);
+}
+
+.skin-analysis-option__indicator ion-icon {
+  width: 20px;
+  height: 20px;
+}
+
+.skin-analysis-question__error {
+  min-height: 18px;
+  margin: var(--heli-space-3) 0 0;
+  color: var(--heli-danger-dark);
+  font-family: var(--heli-font-body);
+  font-size: var(--heli-font-size-xs);
+}
+
+.skin-analysis-actions {
+  display: grid;
+  grid-template-columns: minmax(0, 0.72fr) minmax(0, 1fr);
+  gap: var(--heli-space-3);
+  margin-top: var(--heli-space-5);
+}
+
+.skin-analysis-actions--single {
+  grid-template-columns: 1fr;
+}
+
+.skin-analysis-actions--stacked {
+  width: 100%;
+  max-width: 360px;
+  grid-template-columns: 1fr;
+  margin-inline: auto;
+}
+
+.skin-analysis-state,
+.skin-analysis-result {
+  display: flex;
+  min-height: 420px;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: var(--heli-space-6);
+
+  background: var(--heli-surface);
+  border: 1px solid var(--heli-border-light);
+  border-radius: var(--heli-radius-xl);
+  box-shadow: var(--heli-shadow-sm);
+  text-align: center;
+}
+
+.skin-analysis-state__icon {
+  flex: 0 0 58px;
+  margin-inline: auto;
+}
+
+.skin-analysis-state--error
+  .skin-analysis-state__icon {
+  color: var(--heli-danger-dark);
+  background: var(--heli-danger-soft);
+  border-color: var(--heli-danger-soft);
+}
+
+.skin-analysis-state__spinner {
+  width: 42px;
+  height: 42px;
+  margin-bottom: var(--heli-space-5);
+  border: 3px solid var(--heli-teal-100);
+  border-top-color: var(--heli-teal-600);
+  border-radius: var(--heli-radius-round);
+  animation: skin-analysis-spin 700ms linear infinite;
+}
+
+.skin-analysis-result h2 {
+  margin-top: var(--heli-space-2);
+  color: var(--heli-teal-700);
+  font-size: var(--heli-font-size-4xl);
+}
+
+@keyframes skin-analysis-enter {
+  from {
+    opacity: 0;
+    transform: translateY(5px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes skin-analysis-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@media (min-width: 700px) {
+  .skin-analysis-page {
+    padding-inline: var(--heli-space-8);
+  }
+
+  .skin-analysis-options {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.skin-analysis-camera-action {
+  display: flex;
+  min-height: 120px;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  margin-top: 18px;
+  color: var(--heli-teal-700);
+  background: var(--heli-teal-50);
+  border: 1px dashed var(--heli-teal-500);
+  border-radius: 18px;
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.skin-analysis-camera-action ion-icon {
+  font-size: 24px;
+}
+
+.skin-analysis-camera-action input {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  opacity: 0;
+}
+
+.skin-analysis-photo-preview {
+  position: relative;
+  overflow: hidden;
+  margin-top: 18px;
+  border-radius: 18px;
+}
+
+.skin-analysis-photo-preview img {
+  width: 100%;
+  max-height: 320px;
+  object-fit: cover;
+}
+
+.skin-analysis-photo-preview button {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  display: grid;
+  width: 40px;
+  height: 40px;
+  place-items: center;
+  padding: 0;
+  color: #ffffff;
+  background: rgba(7, 21, 38, 0.72);
+  border: 0;
+  border-radius: 13px;
+}
+
+.skin-analysis-consent {
+  display: grid;
+  grid-template-columns: 20px minmax(0, 1fr);
+  gap: 10px;
+  margin-top: 16px;
+  color: var(--heli-text-secondary);
+  font-size: 11px;
+  line-height: 1.5;
+}
+
+.skin-analysis-consent input {
+  width: 18px;
+  height: 18px;
+  accent-color: var(--heli-teal-500);
+}
+
+.skin-analysis-adjustment {
+  margin-top: 18px;
+  padding: 14px;
+  background: var(--heli-surface-muted);
+  border-radius: 16px;
+}
+
+.skin-analysis-adjustment p {
+  margin: 0 0 10px;
+  color: var(--heli-text-secondary);
+  font-size: 11px;
+}
+
+.skin-analysis-adjustment > div {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  gap: 6px;
+}
+
+.skin-analysis-adjustment button {
+  min-height: 38px;
+  color: var(--heli-text-secondary);
+  background: var(--heli-surface);
+  border: 1px solid var(--heli-border-medium);
+  border-radius: 10px;
+  font-weight: 700;
+}
+
+.skin-analysis-adjustment__selected {
+  color: var(--heli-teal-700) !important;
+  background: var(--heli-teal-50) !important;
+  border-color: var(--heli-teal-500) !important;
+}
+
+@media (max-width: 359px) {
+  .skin-analysis-page {
+    padding-inline: var(--heli-space-4);
+  }
+
+  .skin-analysis-actions {
+    grid-template-columns: 1fr;
+  }
+
+  .skin-analysis-actions > span {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .skin-analysis-view,
+  .skin-analysis-state__spinner {
+    animation: none;
+  }
+
+  .skin-analysis-progress__track span,
+  .skin-analysis-option {
+    transition: none;
+  }
+}

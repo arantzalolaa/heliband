@@ -1,13 +1,95 @@
-<ion-header [translucent]="true">
-  <ion-toolbar>
-    <ion-title>appearance</ion-title>
-  </ion-toolbar>
-</ion-header>
+<ion-content [fullscreen]="true" class="settings-content">
+  <main class="settings-page">
+    <div class="settings-container">
+      <header class="settings-header">
+        <button
+          type="button"
+          aria-label="Regresar a Perfil"
+          (click)="goBack()"
+        >
+          <ion-icon name="arrow-back-outline"></ion-icon>
+        </button>
+        <div>
+          <h1>Apariencia</h1>
+          <p>Elige cómo quieres ver HeliBand</p>
+        </div>
+      </header>
 
-<ion-content [fullscreen]="true">
-  <ion-header collapse="condense">
-    <ion-toolbar>
-      <ion-title size="large">appearance</ion-title>
-    </ion-toolbar>
-  </ion-header>
+      @if (isLoading) {
+        <section class="settings-state">
+          Cargando apariencia...
+        </section>
+      } @else {
+        <section class="settings-card theme-list">
+          <div class="settings-section-heading">
+            <h2>Tema de la aplicación</h2>
+            <p>El cambio se aplica de inmediato y queda guardado.</p>
+          </div>
+
+          <button
+            class="theme-option"
+            type="button"
+            [class.theme-option--selected]="selectedTheme === 'system'"
+            [disabled]="isSaving"
+            (click)="selectTheme('system')"
+          >
+            <span class="theme-option__icon">
+              <ion-icon name="phone-portrait-outline"></ion-icon>
+            </span>
+            <span>
+              <strong>Usar el del dispositivo</strong>
+              <small>Cambia automáticamente con tu sistema.</small>
+            </span>
+            @if (selectedTheme === 'system') {
+              <ion-icon name="checkmark-circle-outline"></ion-icon>
+            }
+          </button>
+
+          <button
+            class="theme-option"
+            type="button"
+            [class.theme-option--selected]="selectedTheme === 'light'"
+            [disabled]="isSaving"
+            (click)="selectTheme('light')"
+          >
+            <span class="theme-option__icon">
+              <ion-icon name="sunny-outline"></ion-icon>
+            </span>
+            <span>
+              <strong>Claro</strong>
+              <small>Fondo crema y superficies luminosas.</small>
+            </span>
+            @if (selectedTheme === 'light') {
+              <ion-icon name="checkmark-circle-outline"></ion-icon>
+            }
+          </button>
+
+          <button
+            class="theme-option"
+            type="button"
+            [class.theme-option--selected]="selectedTheme === 'dark'"
+            [disabled]="isSaving"
+            (click)="selectTheme('dark')"
+          >
+            <span class="theme-option__icon">
+              <ion-icon name="moon-outline"></ion-icon>
+            </span>
+            <span>
+              <strong>Oscuro</strong>
+              <small>Reduce el brillo de fondos y superficies.</small>
+            </span>
+            @if (selectedTheme === 'dark') {
+              <ion-icon name="checkmark-circle-outline"></ion-icon>
+            }
+          </button>
+        </section>
+
+        @if (errorMessage) {
+          <p class="settings-error" role="alert">
+            {{ errorMessage }}
+          </p>
+        }
+      }
+    </div>
+  </main>
 </ion-content>

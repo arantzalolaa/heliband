@@ -1,0 +1,399 @@
+:host {
+  display: block;
+}
+
+.ble-test {
+  margin-top: var(--heli-space-7);
+  padding: var(--heli-space-5);
+  color: var(--heli-text-primary);
+  background: var(--heli-surface);
+  border: 1px solid var(--heli-border-light);
+  border-radius: var(--heli-radius-xl);
+  box-shadow: var(--heli-shadow-sm);
+}
+
+.ble-test__header {
+  display: flex;
+  align-items: flex-start;
+  gap: 13px;
+}
+
+.ble-test__icon {
+  display: grid;
+  flex: 0 0 44px;
+  width: 44px;
+  height: 44px;
+  place-items: center;
+  color: var(--heli-teal-700);
+  background: var(--heli-teal-50);
+  border: 1px solid var(--heli-teal-100);
+  border-radius: 15px;
+}
+
+.ble-test__icon ion-icon {
+  width: 22px;
+  height: 22px;
+}
+
+.ble-test__temporary {
+  display: inline-flex;
+  padding: 4px 8px;
+  color: var(--heli-coral-700);
+  background: var(--heli-coral-50);
+  border-radius: var(--heli-radius-round);
+  font-size: 8px;
+  font-weight: 750;
+  text-transform: uppercase;
+  letter-spacing: 0.45px;
+}
+
+.ble-test__header h2 {
+  margin: 0;
+  font-family: var(--heli-font-display);
+  font-size: var(--heli-font-size-lg);
+  line-height: 1.3;
+}
+
+.ble-test__header p {
+  margin: 5px 0 0;
+  color: var(--heli-text-secondary);
+  font-size: 10px;
+  line-height: 1.5;
+}
+
+.ble-test__notice {
+  display: flex;
+  align-items: flex-start;
+  gap: 9px;
+  margin-top: var(--heli-space-4);
+  padding: 11px 12px;
+  color: var(--heli-info-dark);
+  background: var(--heli-info-soft);
+  border-radius: var(--heli-radius-sm);
+  font-size: 9px;
+  line-height: 1.45;
+}
+
+.ble-test__notice ion-icon {
+  flex: 0 0 18px;
+  width: 18px;
+  height: 18px;
+}
+
+.ble-test__status-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 9px;
+  margin-top: var(--heli-space-4);
+}
+
+.ble-test__status-grid article {
+  display: flex;
+  min-width: 0;
+  align-items: center;
+  gap: 9px;
+  padding: 12px;
+  background: var(--heli-surface-muted);
+  border: 1px solid var(--heli-border-light);
+  border-radius: var(--heli-radius-md);
+}
+
+.ble-test__status-grid article > span {
+  display: grid;
+  flex: 0 0 34px;
+  width: 34px;
+  height: 34px;
+  place-items: center;
+  color: var(--heli-teal-700);
+  background: var(--heli-teal-50);
+  border-radius: 11px;
+}
+
+.ble-test__status-grid small,
+.ble-test__status-grid strong {
+  display: block;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.ble-test__status-grid small {
+  color: var(--heli-text-muted);
+  font-size: 8px;
+}
+
+.ble-test__status-grid strong {
+  margin-top: 3px;
+  font-size: 10px;
+}
+
+.ble-test__search,
+.ble-test__send {
+  display: inline-flex;
+  width: 100%;
+  min-height: 50px;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  margin-top: var(--heli-space-4);
+  color: var(--heli-text-inverse);
+  background: var(--heli-gradient-primary);
+  border: 0;
+  border-radius: var(--heli-radius-md);
+  box-shadow: var(--heli-shadow-coral);
+  font-family: var(--heli-font-body);
+  font-size: 12px;
+  font-weight: 750;
+  transition: transform var(--heli-transition-fast), opacity var(--heli-transition-fast);
+}
+
+.ble-test__search ion-icon,
+.ble-test__send ion-icon {
+  width: 19px;
+  height: 19px;
+}
+
+.ble-test__search:disabled,
+.ble-test__send:disabled {
+  opacity: 0.48;
+  box-shadow: none;
+}
+
+.ble-test__device {
+  display: grid;
+  grid-template-columns: 40px minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 11px;
+  margin-top: var(--heli-space-4);
+  padding: 13px;
+  background: var(--heli-teal-50);
+  border: 1px solid var(--heli-teal-100);
+  border-radius: var(--heli-radius-md);
+}
+
+.ble-test__device > span:first-child {
+  display: grid;
+  width: 40px;
+  height: 40px;
+  place-items: center;
+  color: var(--heli-teal-700);
+  background: var(--heli-surface);
+  border-radius: 13px;
+}
+
+.ble-test__device small,
+.ble-test__device strong,
+.ble-test__device p {
+  display: block;
+  margin: 0;
+}
+
+.ble-test__device small {
+  color: var(--heli-text-muted);
+  font-size: 8px;
+}
+
+.ble-test__device strong {
+  margin-top: 2px;
+  font-size: 11px;
+}
+
+.ble-test__device p {
+  max-width: 150px;
+  margin-top: 3px;
+  overflow: hidden;
+  color: var(--heli-text-secondary);
+  font-size: 8px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.ble-test__device button {
+  min-height: 38px;
+  padding: 0 12px;
+  color: var(--heli-text-inverse);
+  background: var(--heli-gradient-teal);
+  border: 0;
+  border-radius: var(--heli-radius-sm);
+  font-size: 10px;
+  font-weight: 750;
+}
+
+.ble-test__ready {
+  padding: 6px 9px;
+  color: var(--heli-success-dark);
+  background: var(--heli-success-soft);
+  border-radius: var(--heli-radius-round);
+  font-size: 8px;
+  font-weight: 750;
+}
+
+.ble-test__form {
+  margin-top: var(--heli-space-5);
+  padding-top: var(--heli-space-4);
+  border-top: 1px solid var(--heli-border-light);
+}
+
+.ble-test__field-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.ble-test__field-heading label {
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.ble-test__field-heading span {
+  color: var(--heli-text-muted);
+  font-size: 9px;
+  font-variant-numeric: tabular-nums;
+}
+
+.ble-test__field-heading .ble-test__counter--limit {
+  color: var(--heli-warning-dark);
+  font-weight: 750;
+}
+
+.ble-test__form input {
+  width: 100%;
+  height: 52px;
+  margin-top: 9px;
+  padding: 0 14px;
+  color: var(--heli-text-primary);
+  background: var(--heli-surface-soft);
+  border: 1px solid var(--heli-border-medium);
+  border-radius: var(--heli-radius-md);
+  outline: none;
+  font-family: var(--heli-font-body);
+  font-size: 13px;
+  transition: border-color var(--heli-transition-fast), box-shadow var(--heli-transition-fast);
+}
+
+.ble-test__form input:focus {
+  border-color: var(--heli-border-focus);
+  box-shadow: 0 0 0 4px rgba(0, 180, 200, 0.12);
+}
+
+.ble-test__form input:disabled {
+  color: var(--heli-text-disabled);
+  background: var(--heli-surface-muted);
+  opacity: 0.72;
+}
+
+.ble-test__form > small {
+  display: block;
+  margin-top: 7px;
+  color: var(--heli-text-muted);
+  font-size: 8px;
+  line-height: 1.45;
+}
+
+.ble-test__result {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  margin-top: var(--heli-space-4);
+  padding: 13px;
+  border-radius: var(--heli-radius-md);
+}
+
+.ble-test__result ion-icon {
+  flex: 0 0 21px;
+  width: 21px;
+  height: 21px;
+}
+
+.ble-test__result strong,
+.ble-test__result span {
+  display: block;
+}
+
+.ble-test__result strong {
+  font-size: 10px;
+}
+
+.ble-test__result span {
+  margin-top: 4px;
+  font-size: 9px;
+  line-height: 1.45;
+}
+
+.ble-test__result--success {
+  color: var(--heli-success-dark);
+  background: var(--heli-success-soft);
+  border: 1px solid rgba(34, 197, 94, 0.18);
+}
+
+.ble-test__result--error {
+  color: var(--heli-danger-dark);
+  background: var(--heli-danger-soft);
+  border: 1px solid rgba(239, 68, 68, 0.18);
+}
+
+.ble-test__disconnect {
+  display: inline-flex;
+  min-height: 44px;
+  align-items: center;
+  gap: 7px;
+  margin-top: 12px;
+  padding: 0;
+  color: var(--heli-danger-dark);
+  background: transparent;
+  border: 0;
+  font-size: 10px;
+  font-weight: 700;
+}
+
+.ble-test__spinner {
+  width: 17px;
+  height: 17px;
+  border: 2px solid rgba(255, 255, 255, 0.42);
+  border-top-color: var(--heli-text-inverse);
+  border-radius: 50%;
+  animation: ble-spin 700ms linear infinite;
+}
+
+button:active:not(:disabled) {
+  transform: scale(0.98);
+}
+
+button:focus-visible,
+input:focus-visible {
+  outline: 3px solid rgba(0, 180, 200, 0.24);
+  outline-offset: 2px;
+}
+
+@keyframes ble-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@media (max-width: 380px) {
+  .ble-test {
+    padding: 18px 16px;
+  }
+
+  .ble-test__device {
+    grid-template-columns: 38px minmax(0, 1fr);
+  }
+
+  .ble-test__device button,
+  .ble-test__ready {
+    grid-column: 2;
+    justify-self: start;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ble-test__spinner {
+    animation-duration: 1.4s;
+  }
+
+  button {
+    transition-duration: 0.01ms !important;
+  }
+}

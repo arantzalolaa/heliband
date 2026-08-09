@@ -1,13 +1,300 @@
-<ion-header [translucent]="true">
-  <ion-toolbar>
-    <ion-title>home</ion-title>
-  </ion-toolbar>
-</ion-header>
+<ion-content [fullscreen]="true" class="home-content">
+  <main class="home-page">
+    <div class="home-page__glow home-page__glow--top" aria-hidden="true"></div>
+    <div class="home-page__glow home-page__glow--side" aria-hidden="true"></div>
 
-<ion-content [fullscreen]="true">
-  <ion-header collapse="condense">
-    <ion-toolbar>
-      <ion-title size="large">home</ion-title>
-    </ion-toolbar>
-  </ion-header>
+    <div class="home-container">
+      <header class="home-header">
+        <div>
+          <h1>Inicio</h1>
+          <p>Tu exposición de hoy</p>
+        </div>
+
+        <div #notificationArea class="notification-area">
+          <button
+            type="button"
+            class="notification-button"
+            aria-label="Ver historial de notificaciones"
+            aria-controls="notification-menu"
+            [attr.aria-expanded]="isNotificationsOpen"
+            (click)="openNotifications()"
+          >
+            <ion-icon name="notifications-outline" aria-hidden="true"></ion-icon>
+            @if (hasUnreadNotifications) {
+              <span>{{ unreadNotificationCount }}</span>
+            }
+          </button>
+
+          @if (isNotificationsOpen) {
+            <section
+              id="notification-menu"
+              class="heli-notification-menu"
+              aria-labelledby="notifications-title"
+              (keydown.escape)="isNotificationsOpen = false"
+            >
+              <header>
+                <div>
+                  <p class="section-kicker">Actividad reciente</p>
+                  <h2 id="notifications-title">Notificaciones</h2>
+                </div>
+                <button
+                  type="button"
+                  aria-label="Cerrar notificaciones"
+                  (click)="isNotificationsOpen = false"
+                >
+                  <ion-icon name="close-outline" aria-hidden="true"></ion-icon>
+                </button>
+              </header>
+
+              <div class="notice-list">
+                @for (alert of recentAlerts; track alert.id) {
+                  <article class="notice-row">
+                    <span class="notice-icon" [ngClass]="getAlertClass(alert)">
+                      <ion-icon [name]="getAlertIcon(alert.type)" aria-hidden="true"></ion-icon>
+                    </span>
+                    <div>
+                      <div><h3>{{ alert.title }}</h3><time>{{ formatRelativeTime(alert.createdAt) }}</time></div>
+                      <p>{{ alert.message }}</p>
+                    </div>
+                  </article>
+                } @empty {
+                  <p class="notice-list__empty">Aún no hay notificaciones de HeliBand.</p>
+                }
+              </div>
+            </section>
+          }
+        </div>
+      </header>
+
+      @if (profile$ | async; as profile) {
+        <p class="welcome-message">
+          ¡{{ greeting }}, <strong>{{ getFirstName(profile.fullName) }}</strong>!
+        </p>
+      }
+
+      @if (
+        isOfflineBannerVisible &&
+        sync.status === syncStatus.Pending
+      ) {
+        <aside class="offline-banner" aria-label="Estado sin conexión">
+          <ion-icon name="cloud-offline-outline" aria-hidden="true"></ion-icon>
+          <p>
+            <strong>{{ sync.isOnline ? 'Respaldo pendiente' : 'Sin conexión a internet' }}</strong>
+            Tus lecturas están guardadas en este teléfono.
+          </p>
+          <button
+            type="button"
+            aria-label="Ocultar aviso sin conexión"
+            (click)="dismissOfflineBanner()"
+          >
+            <ion-icon name="close-outline" aria-hidden="true"></ion-icon>
+          </button>
+        </aside>
+      }
+
+      <section class="uv-card" aria-labelledby="current-uv-title">
+        <div class="uv-card__heading">
+          <div>
+            <p id="current-uv-title" class="uv-card__label">Índice UV actual</p>
+            @if (reading) {
+              <p class="uv-card__updated">Actualizado {{ formatRelativeTime(reading.measuredAt).toLowerCase() }}</p>
+            } @else {
+              <p class="uv-card__updated">Esperando la primera lectura</p>
+            }
+          </div>
+          <span class="uv-card__sun" [attr.aria-label]="environmentIconLabel">
+            <ion-icon [name]="environmentIcon" aria-hidden="true"></ion-icon>
+          </span>
+        </div>
+
+        <div class="uv-card__reading">
+          <strong>{{ reading ? (reading.uvIndex | number: '1.1-1') : '—' }}</strong>
+          <span>{{ uvLevelLabel }}</span>
+        </div>
+
+        <div
+          class="uv-scale"
+          role="img"
+          [attr.aria-label]="reading ? 'Índice UV ' + reading.uvIndex + ', nivel ' + uvLevelLabel : 'Aún no hay una lectura UV'"
+        >
+          <div class="uv-scale__track">
+            <span
+              class="uv-scale__marker"
+              [style.left.%]="uvMarkerPosition"
+              aria-hidden="true"
+            ></span>
+          </div>
+          <div class="uv-scale__values" aria-hidden="true">
+            <span>0</span><span>3</span><span>6</span><span>8</span><span>11+</span>
+          </div>
+        </div>
+
+        @if (reading) {
+          <p class="uv-card__explanation">
+            El índice UV actual es
+            <strong>{{ reading.uvIndex | number: '1.1-1' }}</strong>
+            y representa un
+            <strong>{{ uvLevelLabel.toLowerCase() }}</strong>
+            durante la exposición al aire libre.
+          </p>
+        } @else {
+          <p class="uv-card__explanation">
+            Conecta HeliBand y espera la primera lectura enviada por la pulsera.
+          </p>
+        }
+      </section>
+
+      <section class="recommendation-card" aria-labelledby="recommendation-title">
+        <span class="recommendation-card__icon">
+          <ion-icon name="shield-checkmark-outline" aria-hidden="true"></ion-icon>
+        </span>
+        <div class="recommendation-card__content">
+          <p class="section-kicker">Recomendación actual</p>
+          <h2 id="recommendation-title">{{ recommendationTitle }}</h2>
+          @if (reading) {
+            <time class="recommendation-card__updated">
+              Actualizada {{ formatRelativeTime(reading.measuredAt).toLowerCase() }}
+            </time>
+          }
+          <p>{{ recommendationText }}</p>
+        </div>
+      </section>
+
+      <section class="home-section" aria-labelledby="sunscreen-title">
+        <div class="section-heading">
+          <div>
+            <p class="section-kicker">Cuidado personal</p>
+            <h2 id="sunscreen-title">Protector personal</h2>
+          </div>
+          <button type="button" class="text-button" (click)="openSunscreenHistory()">
+            Historial
+          </button>
+        </div>
+
+        @if (profile$ | async; as profile) {
+          @if (profile.habitualSpf !== null) {
+            <article
+              class="sunscreen-card"
+              [ngClass]="getSpfClass(profile.habitualSpf)"
+            >
+              @if (isBandConnected) {
+                <div
+                  class="sunscreen-progress heli-rainbow-progress"
+                  [style.--progress]="sunscreenPercentage + '%'"
+                  role="img"
+                  [attr.aria-label]="hasActiveSunscreenTimer ? sunscreenPercentage + '% restante para el recordatorio' : 'Protector aún sin aplicar'"
+                >
+                  <div>
+                    @if (hasActiveSunscreenTimer) {
+                      <strong>{{ sunscreenPercentage }}%</strong>
+                      <span>restante</span>
+                    } @else {
+                      <ion-icon name="water-outline" aria-hidden="true"></ion-icon>
+                    }
+                  </div>
+                </div>
+              } @else {
+                <div class="sunscreen-progress sunscreen-progress--empty" aria-hidden="true">
+                  <div><ion-icon name="water-outline"></ion-icon></div>
+                </div>
+              }
+
+              <div class="sunscreen-card__content">
+                <span class="spf-badge">FPS {{ profile.habitualSpf }}</span>
+                @if (!isBandConnected) {
+                  <strong class="sunscreen-state-message">No cuentas con conexión a HeliBand.</strong>
+                } @else if (!hasActiveSunscreenTimer) {
+                  <strong class="sunscreen-state-message">¡Te recomendamos aplicar protector solar!</strong>
+                } @else {
+                  <p>Próximo recordatorio</p>
+                  <strong class="countdown">{{ sunscreenCountdown }}</strong>
+                }
+                @if (hasActiveSunscreenTimer && latestSunscreen) {
+                  <small>
+                    Aplicado {{ formatRelativeTime(latestSunscreen.appliedAt).toLowerCase() }}
+                    · {{ applicationSourceLabel(latestSunscreen) }}
+                  </small>
+                }
+              </div>
+
+              <button
+                type="button"
+                class="apply-button"
+                [disabled]="isApplyingSunscreen || !isBandConnected"
+                (click)="registerSunscreen(profile.habitualSpf)"
+              >
+                {{ isApplyingSunscreen ? 'Enviando…' : 'Aplicar protector' }}
+              </button>
+            </article>
+
+            <p class="sunscreen-note">
+              Nadar, sudar o secarte con toalla puede adelantar la reaplicación.
+              Reaplica a tu consideración.
+            </p>
+          } @else {
+            <article class="sunscreen-empty">
+              <span><ion-icon name="water-outline" aria-hidden="true"></ion-icon></span>
+              <div>
+                <h3>Configura tu protector habitual</h3>
+                <p>Primero ingresa tu FPS en Perfil para activar recordatorios y registrar aplicaciones.</p>
+              </div>
+              <a routerLink="/tabs/profile">Ir a Perfil</a>
+            </article>
+          }
+        }
+      </section>
+
+      @if (sync.pendingReadings > 0) {
+        <aside class="sync-note">
+          <ion-icon name="cloud-upload-outline" aria-hidden="true"></ion-icon>
+          <span>{{ syncMessage }}</span>
+        </aside>
+      }
+
+    </div>
+  </main>
+
+  <ion-modal
+    [isOpen]="isSunscreenHistoryOpen"
+    (didDismiss)="isSunscreenHistoryOpen = false"
+    class="home-modal"
+  >
+    <ng-template>
+      <section class="modal-shell" aria-labelledby="sunscreen-history-title">
+        <header class="modal-header">
+          <div>
+            <p class="section-kicker">Últimos registros</p>
+            <h2 id="sunscreen-history-title">Aplicaciones</h2>
+          </div>
+          <button type="button" aria-label="Cerrar historial" (click)="isSunscreenHistoryOpen = false">
+            <ion-icon name="close-outline" aria-hidden="true"></ion-icon>
+          </button>
+        </header>
+
+        <div class="application-list">
+          @for (application of sunscreenHistory; track application.id; let first = $first) {
+            <article>
+              <span class="application-list__dot" aria-hidden="true"></span>
+              <div>
+                <strong>
+                  Protector{{ application.spf ? ' FPS ' + application.spf : '' }}
+                  · {{ applicationSourceLabel(application) }}
+                </strong>
+                <time [attr.datetime]="application.appliedAt.toISOString()">
+                  {{ formatApplicationDate(application.appliedAt) }}
+                </time>
+              </div>
+              @if (canUndoApplication(application, first)) {
+                <button type="button" (click)="confirmUndoLatest()">
+                  Cancelar aplicación
+                </button>
+              }
+            </article>
+          } @empty {
+            <p class="application-list__empty">Aún no hay aplicaciones registradas.</p>
+          }
+        </div>
+      </section>
+    </ng-template>
+  </ion-modal>
 </ion-content>

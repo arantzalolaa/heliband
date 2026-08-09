@@ -22,9 +22,9 @@
   justify-content: center;
 
   padding:
-    calc(env(safe-area-inset-top) + 10px)
+    calc(var(--heli-safe-area-top) + 10px)
     var(--heli-page-padding)
-    calc(env(safe-area-inset-bottom) + 114px);
+    calc(var(--heli-safe-area-bottom) + 54px);
 
   background:
     radial-gradient(
@@ -151,12 +151,35 @@
   gap: var(--heli-space-4);
 }
 
-.login-form__forgot {
+.login-form__options {
   display: flex;
-  justify-content: flex-end;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
 
   margin: 10px 0 18px;
   padding-right: 2px;
+}
+
+.remember-option {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+
+  color: var(--heli-text-secondary);
+
+  font-family: var(--heli-font-body);
+  font-size: var(--heli-font-size-xs);
+  font-weight: 650;
+  cursor: pointer;
+}
+
+.remember-option input {
+  width: 17px;
+  height: 17px;
+  margin: 0;
+
+  accent-color: var(--heli-teal-600);
 }
 
 .login-form__forgot-link {
@@ -397,7 +420,7 @@ body.heli-dark .login-decoration__image {
     align-items: flex-start;
 
     padding-top:
-      calc(env(safe-area-inset-top) + 8px);
+      calc(var(--heli-safe-area-top) + 8px);
   }
 
   .login-brand {
@@ -420,7 +443,7 @@ body.heli-dark .login-decoration__image {
     font-size: 13px;
   }
 
-  .login-form__forgot {
+  .login-form__options {
     margin: 8px 0 16px;
   }
 

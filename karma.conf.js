@@ -12,6 +12,18 @@ module.exports = function (config) {
       require('karma-coverage'),
       require('@angular-devkit/build-angular/plugins/karma')
     ],
+    customLaunchers: {
+      ChromeHeadlessNoGpu: {
+        base: 'ChromeHeadless',
+        flags: [
+          '--disable-gpu',
+          '--disable-gpu-sandbox',
+          '--disable-software-rasterizer',
+          '--no-sandbox',
+          '--password-store=basic'
+        ]
+      }
+    },
     client: {
       jasmine: {
         // you can add configuration options for Jasmine here

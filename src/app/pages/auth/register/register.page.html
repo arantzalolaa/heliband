@@ -3,8 +3,13 @@
     <section class="register-container">
       <header class="register-header">
         <img
-          class="register-logo"
+          class="register-logo heli-brand-logo--light"
           src="assets/images/heliband-logo-horizontal.png"
+          alt="HeliBand"
+        />
+        <img
+          class="register-logo heli-brand-logo--dark"
+          src="assets/images/heliband-logo-horizontal-dark.png"
           alt="HeliBand"
         />
 
@@ -47,6 +52,7 @@
               placeholder="Escribe tu nombre"
               autocomplete="name"
               autocapitalize="words"
+              enterkeyhint="next"
               [clearInput]="true"
             ></ion-input>
           </div>
@@ -106,6 +112,7 @@
               placeholder="nombre@correo.com"
               autocomplete="email"
               inputmode="email"
+              enterkeyhint="next"
               [clearInput]="true"
             ></ion-input>
           </div>
@@ -154,6 +161,7 @@
               formControlName="password"
               placeholder="Mínimo 8 caracteres"
               autocomplete="new-password"
+              enterkeyhint="next"
             ></ion-input>
 
             <button
@@ -233,6 +241,7 @@
               formControlName="confirmPassword"
               placeholder="Repite tu contraseña"
               autocomplete="new-password"
+              enterkeyhint="done"
             ></ion-input>
 
             <button

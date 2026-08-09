@@ -1,13 +1,457 @@
-<ion-header [translucent]="true">
-  <ion-toolbar>
-    <ion-title>skin-analysis</ion-title>
-  </ion-toolbar>
-</ion-header>
+<ion-content
+  [fullscreen]="true"
+  class="skin-analysis-content"
+>
+  <main class="skin-analysis-page">
+    <div class="skin-analysis-container">
+      <header class="skin-analysis-header">
+        <button
+          class="skin-analysis-header__back"
+          type="button"
+          aria-label="Regresar a Perfil"
+          [disabled]="isSaving"
+          (click)="goBack()"
+        >
+          <ion-icon
+            name="arrow-back-outline"
+            aria-hidden="true"
+          ></ion-icon>
+        </button>
 
-<ion-content [fullscreen]="true">
-  <ion-header collapse="condense">
-    <ion-toolbar>
-      <ion-title size="large">skin-analysis</ion-title>
-    </ion-toolbar>
-  </ion-header>
+        <div>
+          <p class="skin-analysis-header__eyebrow">
+            Protección solar
+          </p>
+
+          <h1>Skin Analysis</h1>
+        </div>
+      </header>
+
+      @if (flowState === 'intro') {
+        <section
+          class="skin-analysis-view skin-analysis-intro"
+          aria-labelledby="skin-analysis-intro-title"
+        >
+          <app-heli-card
+            variant="gradient"
+            [elevated]="true"
+          >
+            <div
+              class="skin-analysis-intro__icon"
+              aria-hidden="true"
+            >
+              <ion-icon name="sparkles-outline"></ion-icon>
+            </div>
+
+            <p class="skin-analysis-kicker">
+              Conoce mejor cómo reacciona tu piel
+            </p>
+
+            <h2 id="skin-analysis-intro-title">
+              Un análisis breve y orientativo
+            </h2>
+
+            <p class="skin-analysis-copy">
+              Responde cinco preguntas sobre la reacción habitual de tu piel
+              al sol. Verás una pregunta por paso y podrás volver sin perder
+              tus respuestas.
+            </p>
+
+            <div class="skin-analysis-notice">
+              <ion-icon
+                name="information-circle-outline"
+                aria-hidden="true"
+              ></ion-icon>
+
+              <p>
+                El resultado será una orientación general. No es un
+                diagnóstico ni sustituye una valoración profesional.
+              </p>
+            </div>
+          </app-heli-card>
+
+          <div class="skin-analysis-actions skin-analysis-actions--single">
+            <app-heli-button
+              ariaLabel="Comenzar el análisis de piel"
+              (click)="startAnalysis()"
+            >
+              {{ hasDraft ? 'Continuar cuestionario' : 'Comenzar' }}
+
+              <ion-icon
+                button-icon-end
+                name="chevron-forward-outline"
+                aria-hidden="true"
+              ></ion-icon>
+            </app-heli-button>
+
+            @if (hasDraft) {
+              <app-heli-button
+                variant="neutral"
+                ariaLabel="Descartar respuestas y comenzar de nuevo"
+                (click)="startNewAnalysis()"
+              >
+                Comenzar de nuevo
+              </app-heli-button>
+            }
+          </div>
+        </section>
+      }
+
+      @if (flowState === 'questionnaire') {
+        <section
+          class="skin-analysis-view skin-analysis-questionnaire"
+          aria-labelledby="current-question"
+        >
+          <div class="skin-analysis-progress">
+            <div class="skin-analysis-progress__labels">
+              <span>
+                Pregunta {{ currentQuestionIndex + 1 }} de
+                {{ questions.length }}
+              </span>
+
+              <strong>{{ progressPercentage }}%</strong>
+            </div>
+
+            <div
+              class="skin-analysis-progress__track"
+              role="progressbar"
+              aria-label="Progreso del análisis"
+              aria-valuemin="0"
+              aria-valuemax="100"
+              [attr.aria-valuenow]="progressPercentage"
+            >
+              <span
+                [style.width.%]="progressPercentage"
+              ></span>
+            </div>
+          </div>
+
+          <app-heli-card [elevated]="true">
+            <p class="skin-analysis-kicker">
+              Elige la opción que mejor te represente
+            </p>
+
+            <h2 id="current-question">
+              {{ currentQuestion.prompt }}
+            </h2>
+
+            @if (currentQuestion.helpText) {
+              <p class="skin-analysis-question__help">
+                {{ currentQuestion.helpText }}
+              </p>
+            }
+
+            <div
+              class="skin-analysis-options"
+              role="radiogroup"
+              [attr.aria-labelledby]="'current-question'"
+            >
+              @for (
+                option of currentQuestion.options;
+                track option.id
+              ) {
+                <button
+                  class="skin-analysis-option"
+                  type="button"
+                  role="radio"
+                  [class.skin-analysis-option--selected]="
+                    selectedAnswer === option.id
+                  "
+                  [attr.aria-checked]="
+                    selectedAnswer === option.id
+                  "
+                  (click)="selectOption(option.id)"
+                >
+                  <span>{{ option.label }}</span>
+
+                  <span
+                    class="skin-analysis-option__indicator"
+                    aria-hidden="true"
+                  >
+                    @if (selectedAnswer === option.id) {
+                      <ion-icon
+                        name="checkmark-circle-outline"
+                      ></ion-icon>
+                    }
+                  </span>
+                </button>
+              }
+            </div>
+
+            <p
+              class="skin-analysis-question__error"
+              role="alert"
+              aria-live="polite"
+            >
+              {{ questionError }}
+            </p>
+          </app-heli-card>
+
+          <div class="skin-analysis-actions">
+            @if (currentQuestionIndex > 0) {
+              <app-heli-button
+                variant="neutral"
+                ariaLabel="Ir a la pregunta anterior"
+                (click)="goToPreviousQuestion()"
+              >
+                <ion-icon
+                  button-icon-start
+                  name="chevron-back-outline"
+                  aria-hidden="true"
+                ></ion-icon>
+
+                Anterior
+              </app-heli-button>
+            } @else {
+              <span aria-hidden="true"></span>
+            }
+
+            <app-heli-button
+              [ariaLabel]="
+                isLastQuestion
+                  ? 'Finalizar el cuestionario'
+                  : 'Ir a la siguiente pregunta'
+              "
+              (click)="goToNextQuestion()"
+            >
+              {{ isLastQuestion ? 'Finalizar' : 'Siguiente' }}
+
+              <ion-icon
+                button-icon-end
+                name="chevron-forward-outline"
+                aria-hidden="true"
+              ></ion-icon>
+            </app-heli-button>
+          </div>
+        </section>
+      }
+
+      @if (flowState === 'camera') {
+        <section
+          class="skin-analysis-view skin-analysis-camera"
+          aria-labelledby="skin-analysis-camera-title"
+        >
+          <app-heli-card [elevated]="true">
+            <p class="skin-analysis-kicker">
+              Paso final
+            </p>
+            <h2 id="skin-analysis-camera-title">
+              Agrega una foto con luz uniforme
+            </h2>
+            <p class="skin-analysis-copy">
+              Fotografía una zona amplia de la parte interna del antebrazo,
+              sin filtros, maquillaje, sombras fuertes ni bronceado reciente.
+              La imagen complementa tus respuestas; no se guarda en tu perfil.
+            </p>
+
+            @if (photoPreviewUrl) {
+              <div class="skin-analysis-photo-preview">
+                <img
+                  [src]="photoPreviewUrl"
+                  alt="Vista previa para el análisis"
+                />
+                <button
+                  type="button"
+                  aria-label="Eliminar foto seleccionada"
+                  (click)="removeAnalysisPhoto()"
+                >
+                  <ion-icon name="trash-outline"></ion-icon>
+                </button>
+              </div>
+            } @else {
+              <label class="skin-analysis-camera-action">
+                <ion-icon
+                  name="camera-outline"
+                  aria-hidden="true"
+                ></ion-icon>
+                Tomar o seleccionar foto
+                <input
+                  type="file"
+                  accept="image/jpeg,image/png,image/webp"
+                  capture="environment"
+                  (change)="onAnalysisPhotoSelected($event)"
+                />
+              </label>
+            }
+
+            <label class="skin-analysis-consent">
+              <input
+                type="checkbox"
+                [checked]="aiConsent"
+                (change)="onAiConsentChanged($event)"
+              />
+              <span>
+                Acepto que la foto se envíe temporalmente al servicio de IA
+                para estimar un fototipo orientativo.
+              </span>
+            </label>
+
+            @if (generalError) {
+              <p class="skin-analysis-question__error" role="alert">
+                {{ generalError }}
+              </p>
+            }
+          </app-heli-card>
+
+          <div class="skin-analysis-actions skin-analysis-actions--stacked">
+            <app-heli-button
+              [disabled]="!photoFile || !aiConsent || isAnalyzing"
+              (click)="analyzePhoto()"
+            >
+              Analizar con IA
+            </app-heli-button>
+
+            <app-heli-button
+              variant="neutral"
+              [disabled]="isAnalyzing"
+              (click)="reviewAnswers()"
+            >
+              Revisar respuestas
+            </app-heli-button>
+          </div>
+        </section>
+      }
+
+      @if (flowState === 'analyzing') {
+        <section
+          class="skin-analysis-view skin-analysis-state"
+          aria-live="polite"
+        >
+          <div
+            class="skin-analysis-state__spinner"
+            aria-hidden="true"
+          ></div>
+
+          <h2>Analizando tus respuestas y la foto</h2>
+          <p>Esto puede tomar unos segundos.</p>
+        </section>
+      }
+
+      @if (flowState === 'result' && result) {
+        <section
+          class="skin-analysis-view skin-analysis-result"
+          aria-labelledby="skin-analysis-result-title"
+        >
+          <p class="skin-analysis-kicker">
+            Tu resultado orientativo
+          </p>
+
+          <h2 id="skin-analysis-result-title">
+            Fototipo {{ result.skinType }}
+          </h2>
+
+          <p>{{ result.description }}</p>
+
+          <div class="skin-analysis-adjustment">
+            <p>
+              Si no te representa, puedes ajustar el resultado antes de
+              guardarlo.
+            </p>
+            <div role="radiogroup" aria-label="Ajustar fototipo">
+              @for (skinType of skinTypes; track skinType) {
+                <button
+                  type="button"
+                  role="radio"
+                  [class.skin-analysis-adjustment__selected]="
+                    result.skinType === skinType
+                  "
+                  [attr.aria-checked]="result.skinType === skinType"
+                  (click)="adjustResult(skinType)"
+                >
+                  {{ skinType }}
+                </button>
+              }
+            </div>
+          </div>
+
+          <div class="skin-analysis-notice">
+            <ion-icon
+              name="information-circle-outline"
+              aria-hidden="true"
+            ></ion-icon>
+
+            <p>
+              Este resultado no es un diagnóstico y puede cambiar si repites
+              el análisis con respuestas diferentes.
+            </p>
+          </div>
+
+          <div class="skin-analysis-actions skin-analysis-actions--stacked">
+            <app-heli-button
+              [loading]="isSaving"
+              loadingText="Guardando..."
+              (click)="saveResult()"
+            >
+              Guardar resultado
+            </app-heli-button>
+
+            <app-heli-button
+              variant="secondary"
+              [disabled]="isSaving"
+              (click)="repeatAnalysis()"
+            >
+              <ion-icon
+                button-icon-start
+                name="refresh-outline"
+                aria-hidden="true"
+              ></ion-icon>
+
+              Repetir análisis
+            </app-heli-button>
+          </div>
+        </section>
+      }
+
+      @if (flowState === 'saving') {
+        <section
+          class="skin-analysis-view skin-analysis-state"
+          aria-live="polite"
+          aria-busy="true"
+        >
+          <div
+            class="skin-analysis-state__spinner"
+            aria-hidden="true"
+          ></div>
+
+          <h2>Guardando tu resultado</h2>
+          <p>No cierres esta pantalla.</p>
+        </section>
+      }
+
+      @if (flowState === 'error') {
+        <section
+          class="skin-analysis-view skin-analysis-state skin-analysis-state--error"
+          role="alert"
+        >
+          <div
+            class="skin-analysis-state__icon"
+            aria-hidden="true"
+          >
+            <ion-icon name="information-circle-outline"></ion-icon>
+          </div>
+
+          <h2>No pudimos completar la acción</h2>
+          <p>{{ generalError }}</p>
+
+          <div class="skin-analysis-actions skin-analysis-actions--stacked">
+            <app-heli-button
+              [loading]="isSaving"
+              loadingText="Reintentando..."
+              (click)="retrySave()"
+            >
+              Intentar nuevamente
+            </app-heli-button>
+
+            <app-heli-button
+              variant="neutral"
+              [disabled]="isSaving"
+              (click)="goBack()"
+            >
+              Volver a Perfil
+            </app-heli-button>
+          </div>
+        </section>
+      }
+    </div>
+  </main>
 </ion-content>

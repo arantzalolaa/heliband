@@ -1,0 +1,56 @@
+@if (snapshot$ | async; as snapshot) {
+  <section class="ble-test" aria-labelledby="ble-test-title">
+    <header class="ble-test__header">
+      <div>
+        <h2 id="ble-test-title">Prueba de pantalla</h2>
+        <p>Enviar un mensaje corto a la pantalla de HeliBand y esperar su confirmación.</p>
+      </div>
+    </header>
+
+    <form class="ble-test__form" (ngSubmit)="send()">
+      <div class="ble-test__field-heading">
+        <label for="ble-display-message">Mensaje para la pulsera</label>
+      </div>
+      <input
+        id="ble-display-message"
+        name="bleDisplayMessage"
+        type="text"
+        autocomplete="off"
+        inputmode="text"
+        enterkeyhint="send"
+        placeholder="Ej. HOLA ARI"
+        [disabled]="!snapshot.notificationSubscribed || isBusy(snapshot.state)"
+        [maxlength]="maximumMessageLength"
+        [ngModel]="message"
+        (ngModelChange)="onMessageChange($event)"
+      />
+
+      <button type="submit" class="ble-test__send" [disabled]="!canSend(snapshot)">
+        @if (snapshot.state === 'sending' || snapshot.state === 'waitingForConfirmation') {
+          <span class="ble-test__spinner" aria-hidden="true"></span>
+          {{ snapshot.state === 'sending' ? 'Enviando…' : 'Esperando confirmación…' }}
+        } @else {
+          <ion-icon name="send-outline" aria-hidden="true"></ion-icon>
+          Enviar a pulsera
+        }
+      </button>
+    </form>
+
+    @if (snapshot.result === 'confirmed') {
+      <div class="ble-test__result ble-test__result--success" role="status">
+        <ion-icon name="checkmark-circle-outline" aria-hidden="true"></ion-icon>
+        <div>
+          <strong>Mensaje recibido por la pulsera</strong>
+        </div>
+      </div>
+    } @else if (snapshot.errorMessage) {
+      <div class="ble-test__result ble-test__result--error" role="alert">
+        <ion-icon name="warning-outline" aria-hidden="true"></ion-icon>
+        <div>
+          <strong>No pudimos confirmar el mensaje. Inténtalo nuevamente.</strong>
+        </div>
+      </div>
+    }
+
+  </section>
+}

@@ -1,18 +1,31 @@
-import { Injectable, inject } from '@angular/core';
+import {
+  EnvironmentInjector,
+  Injectable,
+  inject,
+  runInInjectionContext,
+} from '@angular/core';
 import { Observable } from 'rxjs';
 
 import {
   Auth,
+  EmailAuthProvider,
   User,
   UserCredential,
   authState,
   createUserWithEmailAndPassword,
+  reauthenticateWithCredential,
   sendEmailVerification,
   sendPasswordResetEmail,
   signInWithEmailAndPassword,
   signOut,
   updateProfile,
+  updatePassword,
 } from '@angular/fire/auth';
+import {
+  browserLocalPersistence,
+  browserSessionPersistence,
+  setPersistence,
+} from 'firebase/auth';
 
 import {
   Firestore,
@@ -23,6 +36,7 @@ import {
 } from '@angular/fire/firestore';
 
 import { AppUser } from '../models/user';
+import { Network } from './network';
 
 export interface RegisterCredentials {
   fullName: string;
@@ -33,6 +47,11 @@ export interface RegisterCredentials {
 export interface LoginCredentials {
   email: string;
   password: string;
+  rememberMe?: boolean;
+}
+
+class AuthNetworkError extends Error {
+  readonly code = 'auth/network-request-failed';
 }
 
 @Injectable({
@@ -41,6 +60,8 @@ export interface LoginCredentials {
 export class AuthService {
   private readonly auth = inject(Auth);
   private readonly firestore = inject(Firestore);
+  private readonly injector = inject(EnvironmentInjector);
+  private readonly network = inject(Network);
 
   /**
    * Emite el usuario actual de Firebase o null
@@ -127,15 +148,28 @@ export class AuthService {
     const email =
       this.normalizeEmail(credentials.email);
 
-    const userCredential =
-      await signInWithEmailAndPassword(
+    const online = await this.network.refreshStatus(true);
+    if (!online) throw new AuthNetworkError('No hay acceso a internet.');
+
+    await this.runFirebase(() => setPersistence(
+      this.auth,
+      credentials.rememberMe === false
+        ? browserSessionPersistence
+        : browserLocalPersistence,
+    ));
+
+    const userCredential = await this.runFirebase(
+      () => signInWithEmailAndPassword(
         this.auth,
         email,
         credentials.password,
-      );
+      ),
+    );
 
     if (!userCredential.user.emailVerified) {
-      await signOut(this.auth);
+      await this.runFirebase(
+        () => signOut(this.auth),
+      );
 
       throw new Error(
         'auth/email-not-verified',
@@ -231,6 +265,35 @@ export class AuthService {
     });
   }
 
+  async changePassword(
+    currentPassword: string,
+    newPassword: string,
+  ): Promise<void> {
+    const user = this.auth.currentUser;
+
+    if (!user?.email) {
+      throw new Error(
+        'auth/user-not-authenticated',
+      );
+    }
+
+    const credential =
+      EmailAuthProvider.credential(
+        user.email,
+        currentPassword,
+      );
+
+    await reauthenticateWithCredential(
+      user,
+      credential,
+    );
+
+    await updatePassword(
+      user,
+      newPassword,
+    );
+  }
+
   /**
    * Cierra la sesión actual.
    */
@@ -255,11 +318,24 @@ export class AuthService {
       fullName,
       email: user.email ?? '',
       emailVerified: user.emailVerified,
+      photoUrl: null,
+      photoStoragePath: null,
 
       onboardingCompleted: false,
 
       skinType: null,
+      skinAnalysisCompleted: false,
+      skinAnalysisUpdatedAt: null,
       habitualSpf: null,
+
+      notificationPreferences: {
+        enabled: false,
+        uvLevelAlerts: true,
+        sunscreenReminders: true,
+        bandConnectionAlerts: true,
+        syncAlerts: false,
+      },
+      themePreference: 'system',
 
       createdAt: serverTimestamp(),
       updatedAt: serverTimestamp(),
@@ -279,23 +355,36 @@ export class AuthService {
   private async updateEmailVerificationStatus(
     user: User,
   ): Promise<void> {
-    const userReference = doc(
-      this.firestore,
-      `users/${user.uid}`,
+    await this.runFirebase(
+      () => {
+        const userReference = doc(
+          this.firestore,
+          `users/${user.uid}`,
+        );
+
+        return setDoc(
+          userReference,
+          {
+            emailVerified:
+              user.emailVerified,
+
+            updatedAt:
+              serverTimestamp(),
+          },
+          {
+            merge: true,
+          },
+        );
+      },
     );
+  }
 
-    await setDoc(
-      userReference,
-      {
-        emailVerified:
-          user.emailVerified,
-
-        updatedAt:
-          serverTimestamp(),
-      },
-      {
-        merge: true,
-      },
+  private runFirebase<T>(
+    operation: () => Promise<T>,
+  ): Promise<T> {
+    return runInInjectionContext(
+      this.injector,
+      operation,
     );
   }
 

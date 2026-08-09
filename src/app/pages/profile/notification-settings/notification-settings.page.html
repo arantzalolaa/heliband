@@ -1,13 +1,130 @@
-<ion-header [translucent]="true">
-  <ion-toolbar>
-    <ion-title>notification-settings</ion-title>
-  </ion-toolbar>
-</ion-header>
+<ion-content [fullscreen]="true" class="settings-content">
+  <main class="settings-page">
+    <div class="settings-container">
+      <header class="settings-header">
+        <button
+          type="button"
+          aria-label="Regresar a Perfil"
+          (click)="goBack()"
+        >
+          <ion-icon name="arrow-back-outline"></ion-icon>
+        </button>
+        <div>
+          <h1>Notificaciones</h1>
+          <p>Elige qué avisos quieres recibir</p>
+        </div>
+      </header>
 
-<ion-content [fullscreen]="true">
-  <ion-header collapse="condense">
-    <ion-toolbar>
-      <ion-title size="large">notification-settings</ion-title>
-    </ion-toolbar>
-  </ion-header>
+      @if (isLoading) {
+        <section class="settings-state">
+          Cargando preferencias...
+        </section>
+      } @else {
+        <section class="settings-card settings-card--master">
+          <span class="settings-card__icon">
+            <ion-icon name="notifications-outline"></ion-icon>
+          </span>
+          <span class="settings-card__copy">
+            <strong>Permitir notificaciones</strong>
+            <small>
+              HeliBand solicitará permiso al sistema al guardar.
+            </small>
+          </span>
+          <label class="heli-toggle">
+            <input
+              type="checkbox"
+              [(ngModel)]="preferences.enabled"
+              aria-label="Permitir notificaciones"
+            />
+            <span aria-hidden="true"></span>
+          </label>
+        </section>
+
+        <section
+          class="settings-card settings-card--list"
+          [class.settings-card--disabled]="!preferences.enabled"
+        >
+          <div class="settings-section-heading">
+            <h2>Tipos de alertas</h2>
+            <p>Puedes cambiar estas opciones en cualquier momento.</p>
+          </div>
+
+          <label class="settings-row">
+            <span class="settings-row__icon settings-row__icon--uv">
+              <ion-icon name="sunny-outline"></ion-icon>
+            </span>
+            <span class="settings-row__copy">
+              <strong>Niveles UV</strong>
+              <small>Avisos cuando cambie el nivel de radiación ambiental.</small>
+            </span>
+            <input
+              type="checkbox"
+              [(ngModel)]="preferences.uvLevelAlerts"
+              [disabled]="!preferences.enabled"
+            />
+          </label>
+
+          <label class="settings-row">
+            <span class="settings-row__icon">
+              <ion-icon name="time-outline"></ion-icon>
+            </span>
+            <span class="settings-row__copy">
+              <strong>Reaplicación de protector</strong>
+              <small>Recordatorio general cada dos horas y eventos que lo adelanten.</small>
+            </span>
+            <input
+              type="checkbox"
+              [(ngModel)]="preferences.sunscreenReminders"
+              [disabled]="!preferences.enabled"
+            />
+          </label>
+
+          <label class="settings-row">
+            <span class="settings-row__icon">
+              <ion-icon name="bluetooth-outline"></ion-icon>
+            </span>
+            <span class="settings-row__copy">
+              <strong>Conexión de Mi pulsera</strong>
+              <small>Avisos de desconexión o reconexión de HeliBand.</small>
+            </span>
+            <input
+              type="checkbox"
+              [(ngModel)]="preferences.bandConnectionAlerts"
+              [disabled]="!preferences.enabled"
+            />
+          </label>
+
+          <label class="settings-row">
+            <span class="settings-row__icon">
+              <ion-icon name="refresh-outline"></ion-icon>
+            </span>
+            <span class="settings-row__copy">
+              <strong>Sincronización</strong>
+              <small>Avisos cuando existan datos pendientes o falle una sincronización.</small>
+            </span>
+            <input
+              type="checkbox"
+              [(ngModel)]="preferences.syncAlerts"
+              [disabled]="!preferences.enabled"
+            />
+          </label>
+        </section>
+
+        @if (errorMessage) {
+          <p class="settings-error" role="alert">
+            {{ errorMessage }}
+          </p>
+        }
+
+        <button
+          class="settings-primary-action"
+          type="button"
+          [disabled]="isSaving"
+          (click)="save()"
+        >
+          {{ isSaving ? 'Guardando...' : 'Guardar preferencias' }}
+        </button>
+      }
+    </div>
+  </main>
 </ion-content>

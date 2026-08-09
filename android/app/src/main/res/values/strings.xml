@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">HeliBand</string>
+    <string name="title_activity_main">HeliBand</string>
+    <string name="package_name">com.heliband.app</string>
+    <string name="custom_url_scheme">com.heliband.app</string>
+</resources>

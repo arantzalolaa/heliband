@@ -68,3 +68,40 @@ testem.log
 # System files
 .DS_Store
 Thumbs.db
+
+# Environment files with private local values
+.env
+.env.*
+!.env.example
+
+# Firebase administrative credentials
+serviceAccountKey.json
+*firebase-adminsdk*.json
+*-firebase-adminsdk-*.json
+client_secret*.json
+credentials*.json
+.runtimeconfig.json
+
+# Signing keys and private certificates
+*.jks
+*.keystore
+*.p12
+*.pfx
+*.pem
+*.key
+*.mobileprovision
+
+# Native Firebase client configuration must be added deliberately
+google-services.json
+GoogleService-Info.plist
+
+# Packaged applications
+*.apk
+*.aab
+
+# Firebase local emulator data
+.firebase/
+firebase-debug.log
+firebase-debug.*.log
+firestore-debug.log
+ui-debug.log

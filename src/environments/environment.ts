@@ -4,6 +4,8 @@
 
 export const environment = {
   production: false,
+  useSimulatedHardware: false,
+  appCheckSiteKey: '6LcRLnYtAAAAANuLcipVWFZVkuFVF5WTQwpIMcFT',
 
   firebase: {
     apiKey: "AIzaSyBOhkuNpPC6uKcmS43itJqoG0ZhfAhvOQw",

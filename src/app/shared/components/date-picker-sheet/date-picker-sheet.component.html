@@ -1,3 +1,29 @@
-<p>
-  date-picker-sheet works!
-</p>
+<section class="date-picker" aria-labelledby="history-calendar-title">
+  <header>
+    <p>Consultar registros</p>
+    <h2 id="history-calendar-title">Selecciona una fecha</h2>
+    <span>Los días resaltados contienen lecturas.</span>
+  </header>
+
+  <ion-datetime
+    presentation="date"
+    locale="es-MX"
+    [firstDayOfWeek]="1"
+    [value]="pendingDate"
+    [min]="minimumDate"
+    [max]="maximumDate"
+    [isDateEnabled]="isDateEnabled"
+    [highlightedDates]="highlightedDates"
+    [showAdjacentDays]="true"
+    (ionChange)="onDateChange($event)"
+  ></ion-datetime>
+
+  <footer>
+    <ion-button type="button" fill="clear" color="medium" (click)="cancelled.emit()">
+      Cancelar
+    </ion-button>
+    <ion-button type="button" color="secondary" (click)="confirm()">
+      Ver fecha
+    </ion-button>
+  </footer>
+</section>

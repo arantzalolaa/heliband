@@ -4,7 +4,8 @@ import {
   IonLabel,
   IonTabBar,
   IonTabButton,
-  IonTabs, IonHeader, IonToolbar } from '@ionic/angular/standalone';
+  IonTabs,
+} from '@ionic/angular/standalone';
 import { addIcons } from 'ionicons';
 import {
   homeOutline,
@@ -22,7 +23,7 @@ import {
   templateUrl: './tabs.page.html',
   styleUrls: ['./tabs.page.scss'],
   standalone: true,
-  imports: [IonToolbar, IonHeader, 
+  imports: [
     IonTabs,
     IonTabBar,
     IonTabButton,

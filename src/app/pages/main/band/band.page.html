@@ -1,13 +1,115 @@
-<ion-header [translucent]="true">
-  <ion-toolbar>
-    <ion-title>band</ion-title>
-  </ion-toolbar>
-</ion-header>
+<ion-content [fullscreen]="true" class="band-content">
+  <main class="band-page">
+    <div class="band-page__glow band-page__glow--top" aria-hidden="true"></div>
+    <div class="band-page__glow band-page__glow--side" aria-hidden="true"></div>
 
-<ion-content [fullscreen]="true">
-  <ion-header collapse="condense">
-    <ion-toolbar>
-      <ion-title size="large">band</ion-title>
-    </ion-toolbar>
-  </ion-header>
+    <div class="band-container">
+      <header class="band-header">
+        <h1>Mi pulsera</h1>
+        <p>Tu HeliBand, siempre cerca</p>
+      </header>
+
+      <section class="device-hero" [class.device-hero--disconnected]="!isConnected" aria-labelledby="device-name">
+        <div class="device-hero__decoration" aria-hidden="true"></div>
+        <div class="device-status" [class.device-status--off]="!isConnected" role="status">
+          <span aria-hidden="true"></span>{{ connectionLabel }}
+        </div>
+
+        <img class="band-image" src="assets/images/heliband-pulsera.png" alt="Pulsera HeliBand" />
+
+        <div class="device-hero__identity">
+          <p>Tu pulsera UV</p>
+          <h2 id="device-name">HeliBand</h2>
+          <span class="battery-status"><ion-icon name="battery-half-outline" aria-hidden="true"></ion-icon>Batería · {{ batteryLabel }}</span>
+        </div>
+
+        <p class="device-hero__description">{{ connectionDescription }}</p>
+
+        @if (isConnected) {
+          <button type="button" class="disconnect-action" (click)="confirmDisconnect()">
+            <ion-icon name="unlink-outline" aria-hidden="true"></ion-icon>Desconectar
+          </button>
+        } @else {
+          <button type="button" class="primary-action" [disabled]="isConnecting" (click)="search()">
+            <ion-icon name="bluetooth-outline" aria-hidden="true"></ion-icon>
+            {{ isConnecting ? 'Buscando…' : 'Buscar' }}
+          </button>
+        }
+      </section>
+
+      <section class="band-overview" aria-label="Estado de HeliBand">
+        <article>
+          <span aria-hidden="true"><ion-icon name="radio-outline"></ion-icon></span>
+          <div><small>Última lectura</small><strong>{{ formatRelativeTime(connection.lastReadingAt) }}</strong></div>
+        </article>
+        <article>
+          <span aria-hidden="true"><ion-icon name="cloud-upload-outline"></ion-icon></span>
+          <div><small>Datos sincronizados</small><strong>{{ syncLabel }}</strong></div>
+        </article>
+      </section>
+
+      @if ((connection.status?.lostReadings ?? 0) > 0) {
+        <aside class="band-warning" role="alert">
+          <ion-icon name="alert-circle-outline" aria-hidden="true"></ion-icon>
+          <span>Algunos datos anteriores ya no estaban disponibles en la pulsera.</span>
+        </aside>
+      }
+
+      <section class="information-section" aria-labelledby="information-title">
+        <div class="section-heading">
+          <p>Tu dispositivo</p>
+          <h2 id="information-title">Información de la pulsera</h2>
+        </div>
+        <button type="button" class="information-row" (click)="openInformation()">
+          <span aria-hidden="true"><ion-icon name="information-circle-outline"></ion-icon></span>
+          <div><strong>Ver información</strong><small>Estado y actividad reciente</small></div>
+          <ion-icon name="chevron-forward-outline" aria-hidden="true"></ion-icon>
+        </button>
+      </section>
+
+      <section class="recommendations-section" aria-labelledby="recommendations-title">
+        <div class="section-heading">
+          <p>Para mejores resultados</p>
+          <h2 id="recommendations-title">Recomendaciones de uso</h2>
+        </div>
+        <div class="care-list">
+          <article>
+            <span aria-hidden="true"><ion-icon name="watch-outline"></ion-icon></span>
+            <div><h3>Mantén el sensor descubierto</h3><p>Evita cubrir la parte superior para obtener lecturas ambientales más representativas.</p></div>
+          </article>
+          <article>
+            <span aria-hidden="true"><ion-icon name="bluetooth-outline"></ion-icon></span>
+            <div><h3>Conserva el teléfono cerca</h3><p>Así HeliBand puede transferir su información cuando esté conectada.</p></div>
+          </article>
+          <article>
+            <span aria-hidden="true"><ion-icon name="shield-checkmark-outline"></ion-icon></span>
+            <div><h3>Interpreta la lectura con contexto</h3><p>La muñeca registra radiación ambiental; no representa una dosis corporal exacta.</p></div>
+          </article>
+        </div>
+      </section>
+
+      <app-ble-display-test />
+    </div>
+  </main>
+
+  <ion-modal class="band-information-modal" [isOpen]="isInformationOpen" (didDismiss)="closeInformation()">
+    <ng-template>
+      <section class="information-modal" aria-labelledby="band-information-title">
+        <div class="information-modal__handle" aria-hidden="true"></div>
+        <header>
+          <span aria-hidden="true"><ion-icon name="watch-outline"></ion-icon></span>
+          <div><p>Información de la pulsera</p><h2 id="band-information-title">HeliBand</h2></div>
+        </header>
+        <dl>
+          <div><dt>Estado</dt><dd>{{ connectionLabel }}</dd></div>
+          <div><dt>Batería</dt><dd>{{ batteryLabel }}</dd></div>
+          <div><dt>Última conexión</dt><dd>{{ formatDateTime(connection.lastConnectedAt) }}</dd></div>
+          <div><dt>Última lectura</dt><dd>{{ formatDateTime(connection.lastReadingAt) }}</dd></div>
+          <div><dt>Datos</dt><dd>{{ syncLabel }}</dd></div>
+        </dl>
+        <p class="information-modal__note">Solo mostramos información útil que HeliBand puede confirmar.</p>
+        <button type="button" (click)="closeInformation()">Cerrar</button>
+      </section>
+    </ng-template>
+  </ion-modal>
 </ion-content>

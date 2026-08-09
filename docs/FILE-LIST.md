@@ -1,0 +1,31 @@
+# Lista de archivos
+
+- `AGENTS.md`
+- `INSTALL-DOCS.md`
+- `docs/00-start-here.md`
+- `docs/01-product.md`
+- `docs/02-current-state.md`
+- `docs/03-architecture.md`
+- `docs/04-design-system.md`
+- `docs/05-ux-guidelines.md`
+- `docs/06-data-model.md`
+- `docs/07-hardware-ble.md`
+- `docs/hardware/ble-production-contract.md`
+- `docs/08-decisions.md`
+- `docs/09-roadmap.md`
+- `docs/10-agent-workflow.md`
+- `docs/11-open-questions.md`
+- `docs/MANIFEST.md`
+- `docs/README.md`
+- `docs/reference/master-context.md`
+- `docs/screens/README.md`
+- `docs/screens/auth.md`
+- `docs/screens/band.md`
+- `docs/screens/history.md`
+- `docs/screens/home.md`
+- `docs/screens/navigation.md`
+- `docs/screens/profile.md`
+- `docs/screens/protection.md`
+- `docs/screens/settings.md`
+- `docs/tasks/CURRENT.md`
+- `docs/tasks/TEMPLATE.md`

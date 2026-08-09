@@ -1,0 +1,100 @@
+@if (chartKind === 'uv-variation') {
+  <div class="uv-chart" aria-labelledby="history-chart-title chart-description">
+    <div class="chart-axis-title">Índice UV</div>
+    <p id="chart-description" class="sr-only">
+      Variación del índice UV para {{ data.title }}. Selecciona un punto para consultar su detalle.
+    </p>
+
+    <div class="uv-chart__y-axis" aria-hidden="true">
+      <span>12+</span><span>10</span><span>8</span><span>6</span><span>4</span><span>2</span><span>0</span>
+    </div>
+
+    <div class="uv-chart__plot" (click)="clearSelection()">
+      <svg viewBox="0 0 340 170" preserveAspectRatio="none" aria-hidden="true">
+        <defs>
+          <linearGradient id="history-area-gradient" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="var(--heli-coral-500)" stop-opacity="0.25"></stop>
+            <stop offset="100%" stop-color="var(--heli-coral-500)" stop-opacity="0"></stop>
+          </linearGradient>
+        </defs>
+        <g class="uv-chart__grid">
+          <line x1="20" y1="18" x2="320" y2="18"></line>
+          <line x1="20" y1="41" x2="320" y2="41"></line>
+          <line x1="20" y1="63" x2="320" y2="63"></line>
+          <line x1="20" y1="86" x2="320" y2="86"></line>
+          <line x1="20" y1="109" x2="320" y2="109"></line>
+          <line x1="20" y1="131" x2="320" y2="131"></line>
+          <line x1="20" y1="154" x2="320" y2="154"></line>
+        </g>
+        <polygon [attr.points]="chartArea" fill="url(#history-area-gradient)"></polygon>
+        <polyline class="uv-chart__line" [attr.points]="chartPolyline"></polyline>
+      </svg>
+
+      @for (point of visibleChartPoints; track point.id) {
+        <button
+          type="button"
+          class="chart-point"
+          [class.chart-point--selected]="selectedPoint?.id === point.id"
+          [style.left.%]="getPointLeft(point.position)"
+          [style.top.%]="(getPointY(point) / 170) * 100"
+          [attr.aria-label]="point.label + ', índice UV ' + point.value + ', nivel ' + getLevelLabel(point.level)"
+          (mouseenter)="selectPoint(point)"
+          (focus)="selectPoint(point)"
+          (click)="selectPoint(point, $event)"
+        >
+          <span aria-hidden="true"></span>
+        </button>
+      }
+
+      @if (selectedPoint; as point) {
+        <aside
+          class="chart-tooltip"
+          role="status"
+          aria-live="polite"
+          [style.left.%]="getTooltipLeft(point)"
+          (click)="$event.stopPropagation()"
+        >
+          <strong>{{ point.label }}</strong>
+          <span>Índice UV {{ point.value | number: '1.1-1' }} · {{ getLevelLabel(point.level) }}</span>
+          <p>{{ point.recommendation }}</p>
+        </aside>
+      }
+    </div>
+
+    <div class="uv-chart__x-labels" aria-hidden="true">
+      @for (label of data.axisLabels; track label.label) {
+        <span
+          [style.left.%]="getPointLeft(label.position)"
+          [class.uv-chart__x-label--start]="label.position === 0"
+          [class.uv-chart__x-label--end]="label.position === 100"
+        >{{ label.label }}</span>
+      }
+    </div>
+    <div class="horizontal-axis-title">{{ data.horizontalAxisTitle }}</div>
+    <p class="chart-help">Mira cómo cambió tu exposición al sol. Toca un punto para conocer el nivel UV de ese momento.</p>
+  </div>
+} @else {
+  <div class="exposure-chart" role="img" aria-labelledby="history-chart-title exposure-chart-description">
+    <p id="exposure-chart-description" class="sr-only">
+      Tiempo observado en cada nivel de exposición para {{ data.title }}.
+    </p>
+    <div class="exposure-chart__plot">
+      @for (bar of data.exposureBars; track bar.id) {
+        <article
+          class="exposure-bar"
+          [class]="'exposure-bar exposure-bar--' + bar.id"
+          [attr.aria-label]="bar.label + ', ' + bar.minutes + ' minutos, ' + bar.percentage + ' por ciento del tiempo observado'"
+        >
+          <strong>{{ bar.minutes }} min</strong>
+          <div><span [style.height.%]="bar.percentage"></span></div>
+          <small>{{ bar.label }}</small>
+        </article>
+      }
+    </div>
+    @if (data.totalExposureMinutes === 0) {
+      <p class="exposure-chart__empty">Aún faltan lecturas cercanas entre sí para calcular tiempos.</p>
+    } @else {
+      <p class="chart-help">Compara cuánto tiempo permaneciste en cada nivel y reconoce dónde se concentró tu exposición.</p>
+    }
+  </div>
+}

@@ -1,0 +1,70 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+    match /users/{userId} {
+      allow create: if request.auth != null
+        && request.auth.uid == userId;
+
+      allow read, update, delete: if request.auth != null
+        && request.auth.uid == userId;
+
+      match /uvReadings/{readingId} {
+        allow read, delete: if isOwner(userId);
+        allow create, update: if isOwner(userId)
+          && validUvReading(readingId);
+      }
+    }
+
+    function isOwner(userId) {
+      return request.auth != null
+        && request.auth.uid == userId;
+    }
+
+    function validUvReading(readingId) {
+      return request.resource.data.keys().hasOnly([
+          'id',
+          'deviceRecordId',
+          'bootId',
+          'sequence',
+          'uvIndex',
+          'rawValue',
+          'level',
+          'measuredAt',
+          'receivedAt',
+          'deviceTimestampSeconds',
+          'timeValid',
+          'uptimeMs',
+          'origin',
+          'source',
+          'syncedAt'
+        ])
+        && request.resource.data.id == readingId
+        && request.resource.data.deviceRecordId == readingId
+        && request.resource.data.bootId is int
+        && request.resource.data.bootId >= 0
+        && request.resource.data.sequence is int
+        && request.resource.data.sequence >= 0
+        && request.resource.data.uvIndex is number
+        && request.resource.data.uvIndex >= 0
+        && request.resource.data.uvIndex <= 100
+        && request.resource.data.rawValue is number
+        && request.resource.data.rawValue >= 0
+        && request.resource.data.level in [
+          'low', 'moderate', 'high', 'very-high', 'extreme'
+        ]
+        && request.resource.data.measuredAt is timestamp
+        && request.resource.data.receivedAt is timestamp
+        && request.resource.data.deviceTimestampSeconds is int
+        && request.resource.data.deviceTimestampSeconds >= 0
+        && request.resource.data.timeValid is bool
+        && request.resource.data.uptimeMs is int
+        && request.resource.data.uptimeMs >= 0
+        && request.resource.data.origin in [
+          'STARTUP', 'PERIODIC', 'BUTTON', 'RAPID_CHANGE'
+        ]
+        && request.resource.data.source in ['band', 'simulated']
+        && request.resource.data.syncedAt is timestamp;
+    }
+  }
+}

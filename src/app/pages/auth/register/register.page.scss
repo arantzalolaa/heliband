@@ -4,7 +4,7 @@
 }
 
 ion-content {
-  --background: #fffaf3;
+  --background: var(--heli-background);
 }
 
 .register-page {
@@ -12,7 +12,10 @@ ion-content {
   min-height: 100%;
   flex-direction: column;
   overflow: hidden;
-  padding: 26px 22px 0;
+  padding:
+    calc(var(--heli-safe-area-top) + 26px)
+    22px
+    calc(var(--heli-safe-area-bottom) + 20px);
 }
 
 .register-container {
@@ -33,8 +36,8 @@ ion-content {
 
   h1 {
     margin: 0;
-    color: #172b4d;
-    font-family: 'Sora', sans-serif;
+    color: var(--heli-text-primary);
+    font-family: var(--heli-font-display);
     font-size: clamp(1.72rem, 6vw, 2rem);
     font-weight: 700;
     line-height: 1.18;
@@ -44,8 +47,8 @@ ion-content {
   p {
     max-width: 370px;
     margin: 10px auto 0;
-    color: #64748b;
-    font-family: 'Inter', sans-serif;
+    color: var(--heli-text-secondary);
+    font-family: var(--heli-font-body);
     font-size: 0.91rem;
     line-height: 1.5;
   }
@@ -64,8 +67,8 @@ ion-content {
 
   > label {
     margin-bottom: 7px;
-    color: #243651;
-    font-family: 'Inter', sans-serif;
+    color: var(--heli-text-primary);
+    font-family: var(--heli-font-body);
     font-size: 0.87rem;
     font-weight: 650;
   }
@@ -77,17 +80,17 @@ ion-content {
   align-items: center;
   gap: 11px;
   padding: 0 15px;
-  border: 1.5px solid #d9e1e8;
+  border: 1.5px solid var(--heli-border-medium);
   border-radius: 16px;
-  background: #ffffff;
-  box-shadow: 0 5px 18px rgb(36 54 81 / 5%);
+  background: var(--heli-surface);
+  box-shadow: var(--heli-shadow-sm);
   transition:
     border-color 160ms ease,
     box-shadow 160ms ease,
     background-color 160ms ease;
 
   &:focus-within {
-    border-color: #25a6a2;
+    border-color: var(--heli-border-focus);
     box-shadow:
       0 0 0 4px rgb(37 166 162 / 11%),
       0 7px 20px rgb(36 54 81 / 6%);
@@ -95,13 +98,13 @@ ion-content {
 
   > ion-icon {
     flex: 0 0 auto;
-    color: #78909c;
+    color: var(--heli-text-muted);
     font-size: 1.18rem;
   }
 
   ion-input {
-    --color: #172b4d;
-    --placeholder-color: #9ba8b3;
+    --color: var(--heli-text-primary);
+    --placeholder-color: var(--heli-text-muted);
     --placeholder-opacity: 1;
     --padding-start: 0;
     --padding-end: 0;
@@ -113,11 +116,11 @@ ion-content {
 }
 
 .input-shell--error {
-  border-color: #df6b6b;
-  background: #fffafa;
+  border-color: var(--heli-danger);
+  background: var(--heli-danger-soft);
 
   &:focus-within {
-    border-color: #df6b6b;
+    border-color: var(--heli-danger);
     box-shadow: 0 0 0 4px rgb(223 107 107 / 10%);
   }
 }
@@ -132,7 +135,7 @@ ion-content {
   border: 0;
   border-radius: 50%;
   background: transparent;
-  color: #6f8292;
+  color: var(--heli-text-secondary);
   cursor: pointer;
 
   ion-icon {
@@ -140,15 +143,15 @@ ion-content {
   }
 
   &:active {
-    background: #f1f5f7;
+    background: var(--heli-surface-muted);
   }
 }
 
 .field-error {
   display: block;
   margin: 6px 4px 0;
-  color: #c65353;
-  font-family: 'Inter', sans-serif;
+  color: var(--heli-danger-dark);
+  font-family: var(--heli-font-body);
   font-size: 0.77rem;
   line-height: 1.35;
 }
@@ -159,18 +162,18 @@ ion-content {
   gap: 7px;
   margin-top: -7px;
   padding-left: 3px;
-  color: #84939e;
-  font-family: 'Inter', sans-serif;
+  color: var(--heli-text-muted);
+  font-family: var(--heli-font-body);
   font-size: 0.78rem;
 
   ion-icon {
-    color: #aab5bd;
+    color: var(--heli-text-disabled);
     font-size: 1rem;
     transition: color 160ms ease;
   }
 
   .requirement-valid {
-    color: #25a6a2;
+    color: var(--heli-teal-500);
   }
 }
 
@@ -195,9 +198,9 @@ ion-content {
     width: 22px;
     height: 22px;
     place-items: center;
-    border: 1.5px solid #bcc8d0;
+    border: 1.5px solid var(--heli-border-strong);
     border-radius: 7px;
-    background: #ffffff;
+    background: var(--heli-surface);
     color: transparent;
     transition:
       border-color 160ms ease,
@@ -210,8 +213,8 @@ ion-content {
   }
 
   input:checked + .custom-checkbox {
-    border-color: #25a6a2;
-    background: #25a6a2;
+    border-color: var(--heli-teal-600);
+    background: var(--heli-teal-600);
     color: #ffffff;
   }
 
@@ -221,8 +224,8 @@ ion-content {
 }
 
 .terms-text {
-  color: #687986;
-  font-family: 'Inter', sans-serif;
+  color: var(--heli-text-secondary);
+  font-family: var(--heli-font-body);
   font-size: 0.79rem;
   line-height: 1.45;
 
@@ -231,7 +234,7 @@ ion-content {
     padding: 0;
     border: 0;
     background: transparent;
-    color: #e66f62;
+    color: var(--heli-coral-600);
     font: inherit;
     font-weight: 650;
     text-decoration: underline;
@@ -262,7 +265,7 @@ ion-content {
 
   min-height: 55px;
   margin: 4px 0 0;
-  font-family: 'Inter', sans-serif;
+  font-family: var(--heli-font-body);
   font-size: 0.96rem;
   font-weight: 700;
   letter-spacing: 0;
@@ -282,12 +285,12 @@ ion-content {
   justify-content: center;
   gap: 5px;
   margin-top: 23px;
-  color: #788895;
-  font-family: 'Inter', sans-serif;
+  color: var(--heli-text-muted);
+  font-family: var(--heli-font-body);
   font-size: 0.88rem;
 
   a {
-    color: #e66f62;
+    color: var(--heli-coral-600);
     font-weight: 700;
     text-decoration: none;
   }
@@ -314,7 +317,7 @@ ion-content {
 
 @media (max-height: 760px) {
   .register-page {
-    padding-top: 20px;
+    padding-top: calc(var(--heli-safe-area-top) + 20px);
   }
 
   .register-header {

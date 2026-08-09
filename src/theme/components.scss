@@ -10,11 +10,11 @@
   min-height: 100%;
 
   padding:
-    calc(env(safe-area-inset-top) + var(--heli-space-4))
+    calc(var(--heli-safe-area-top) + 32px)
     var(--heli-page-padding)
     calc(
       var(--heli-bottom-nav-height) +
-      env(safe-area-inset-bottom) +
+      var(--heli-safe-area-bottom) +
       var(--heli-space-6)
     );
 
@@ -23,7 +23,7 @@
 
 .heli-page--without-tabs {
   padding-bottom:
-    calc(env(safe-area-inset-bottom) + var(--heli-space-8));
+    calc(var(--heli-safe-area-bottom) + var(--heli-space-8));
 }
 
 .heli-page--centered {
@@ -1074,7 +1074,7 @@
   padding:
     var(--heli-space-4)
     var(--heli-space-5)
-    calc(env(safe-area-inset-bottom) + var(--heli-space-5));
+    calc(var(--heli-safe-area-bottom) + var(--heli-space-5));
 
   background: var(--heli-surface);
 
@@ -1163,4 +1163,148 @@ ion-toast.heli-toast {
 
   font-size: var(--heli-font-size-sm);
   font-weight: 600;
+}
+
+ion-modal.history-calendar-modal {
+  --height: auto;
+  --max-height: 90%;
+  --border-radius:
+    var(--heli-radius-2xl)
+    var(--heli-radius-2xl)
+    0
+    0;
+  --background: var(--heli-surface);
+  --box-shadow: 0 -12px 40px rgba(13, 27, 42, 0.14);
+
+  align-items: flex-end;
+}
+
+body.heli-dark app-date-picker-sheet ion-datetime {
+  --background-rgb: 18, 32, 51;
+}
+
+/* =======================================================
+   MENÚ ANCLADO DE NOTIFICACIONES
+======================================================= */
+
+.heli-notification-menu {
+  position: absolute;
+  top: 54px;
+  right: 0;
+
+  width: min(340px, calc(100vw - 40px));
+  padding: 16px;
+
+  background: var(--heli-surface);
+  border: 1px solid var(--heli-border-light);
+  border-radius: 20px;
+  box-shadow: var(--heli-shadow-lg);
+}
+
+.heli-notification-menu::before {
+  content: '';
+  position: absolute;
+  top: -7px;
+  right: 15px;
+
+  width: 14px;
+  height: 14px;
+
+  background: var(--heli-surface);
+  border-top: 1px solid var(--heli-border-light);
+  border-left: 1px solid var(--heli-border-light);
+  transform: rotate(45deg);
+}
+
+.heli-notification-menu > header {
+  position: relative;
+  z-index: 1;
+
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 12px;
+}
+
+.heli-notification-menu h2 {
+  margin: 0;
+  color: var(--heli-text-primary);
+  font-family: var(--heli-font-display);
+  font-size: 16px;
+}
+
+.heli-notification-menu > header button {
+  display: grid;
+  width: 32px;
+  height: 32px;
+  place-items: center;
+  padding: 0;
+
+  color: var(--heli-text-secondary);
+  background: var(--heli-surface-muted);
+  border: 0;
+  border-radius: 10px;
+}
+
+/* =======================================================
+   CONFIRMACIÓN DE ACCIÓN
+======================================================= */
+
+ion-alert.heli-confirm-alert {
+  --background: var(--heli-surface);
+  --color: var(--heli-text-primary);
+  --backdrop-opacity: 0.48;
+}
+
+ion-alert.heli-confirm-alert .alert-wrapper {
+  border: 1px solid var(--heli-border-light);
+  border-radius: var(--heli-radius-xl);
+  box-shadow: var(--heli-shadow-lg);
+}
+
+ion-alert.heli-confirm-alert .alert-title {
+  color: var(--heli-text-primary);
+  font-family: var(--heli-font-display);
+}
+
+ion-alert.heli-confirm-alert .alert-message {
+  color: var(--heli-text-secondary);
+}
+
+ion-alert.heli-confirm-alert .alert-button {
+  color: var(--heli-teal-700);
+}
+
+ion-alert.heli-confirm-alert .alert-button[role='destructive'] {
+  color: var(--heli-coral-600);
+}
+
+/* =======================================================
+   PROGRESO ARCOÍRIS
+======================================================= */
+
+.heli-rainbow-progress {
+  background: conic-gradient(
+    var(--heli-yellow-500),
+    var(--heli-orange-500),
+    var(--heli-coral-500),
+    var(--heli-pink-500),
+    var(--heli-purple-500),
+    var(--heli-blue-500),
+    var(--heli-teal-500),
+    var(--heli-yellow-500)
+  );
+}
+
+.heli-rainbow-progress::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+
+  background: conic-gradient(
+    transparent 0 var(--progress),
+    var(--heli-border-light) var(--progress) 100%
+  );
+  border-radius: 50%;
 }

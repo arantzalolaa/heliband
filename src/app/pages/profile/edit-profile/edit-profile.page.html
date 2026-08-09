@@ -1,13 +1,356 @@
-<ion-header [translucent]="true">
-  <ion-toolbar>
-    <ion-title>edit-profile</ion-title>
-  </ion-toolbar>
-</ion-header>
+<ion-content
+  [fullscreen]="true"
+  class="edit-profile-content"
+>
+  <main class="edit-profile-page">
+    <div class="edit-profile-container">
+      <header class="edit-profile-header">
+        <button
+          class="edit-profile-header__back"
+          type="button"
+          aria-label="Regresar"
+          (click)="goBack()"
+        >
+          <ion-icon
+            name="arrow-back-outline"
+          ></ion-icon>
+        </button>
 
-<ion-content [fullscreen]="true">
-  <ion-header collapse="condense">
-    <ion-toolbar>
-      <ion-title size="large">edit-profile</ion-title>
-    </ion-toolbar>
-  </ion-header>
+        <div>
+          <h1>Editar perfil</h1>
+
+          <p>
+            Actualiza los datos de tu cuenta
+          </p>
+        </div>
+      </header>
+
+      @if (isLoading) {
+        <section class="edit-profile-loading">
+          <div></div>
+          <span></span>
+          <span></span>
+
+          <p>
+            Cargando tu información...
+          </p>
+        </section>
+      } @else {
+        <form
+          #editProfileForm="ngForm"
+          class="edit-profile-form"
+          novalidate
+          (ngSubmit)="saveProfile(editProfileForm)"
+        >
+          <section class="account-summary">
+            <div class="account-summary__avatar">
+              @if (photoUrl) {
+                <img
+                  [src]="photoUrl"
+                  alt="Foto de perfil"
+                />
+              } @else {
+                {{ getInitials() }}
+              }
+            </div>
+
+            <div class="account-summary__information">
+              <strong>
+                {{ fullName || 'Tu perfil' }}
+              </strong>
+
+              <span>
+                {{ email }}
+              </span>
+
+              <label
+                class="account-summary__photo-action"
+                [class.account-summary__photo-action--disabled]="
+                  isUploadingPhoto
+                "
+              >
+                <ion-icon
+                  name="camera-outline"
+                  aria-hidden="true"
+                ></ion-icon>
+
+                {{
+                  isUploadingPhoto
+                    ? 'Subiendo foto...'
+                    : photoUrl
+                      ? 'Cambiar foto'
+                      : 'Agregar foto'
+                }}
+
+                <input
+                  type="file"
+                  accept="image/jpeg,image/png,image/webp"
+                  capture="user"
+                  [disabled]="isUploadingPhoto"
+                  (change)="onPhotoSelected($event)"
+                />
+              </label>
+            </div>
+          </section>
+
+          @if (photoError) {
+            <div class="edit-profile-error" role="alert">
+              {{ photoError }}
+            </div>
+          }
+
+          <section class="edit-profile-card">
+            <div class="edit-profile-card__heading">
+              <div>
+                <h2>
+                  Información personal
+                </h2>
+
+                <p>
+                  Modifica los datos principales de tu cuenta.
+                </p>
+              </div>
+
+              <span class="edit-profile-card__icon">
+                <ion-icon
+                  name="person-outline"
+                ></ion-icon>
+              </span>
+            </div>
+
+            <div class="form-field">
+              <label for="fullName">
+                Nombre completo
+              </label>
+
+              <div
+                class="form-field__control"
+                [class.form-field__control--error]="
+                  nameError
+                "
+              >
+                <ion-icon
+                  name="person-outline"
+                ></ion-icon>
+
+                <input
+                  id="fullName"
+                  name="fullName"
+                  type="text"
+                  autocomplete="name"
+                  placeholder="Ingresa tu nombre completo"
+                  required
+                  maxlength="80"
+                  enterkeyhint="done"
+                  [(ngModel)]="fullName"
+                  (ngModelChange)="clearErrors()"
+                />
+              </div>
+
+              @if (nameError) {
+                <small class="form-field__error">
+                  {{ nameError }}
+                </small>
+              }
+            </div>
+
+            <div class="form-field">
+              <label>
+                Correo electrónico
+              </label>
+
+              <div
+                class="form-field__control form-field__control--readonly"
+              >
+                <ion-icon
+                  name="mail-outline"
+                ></ion-icon>
+
+                <span>
+                  {{ email }}
+                </span>
+
+                <ion-icon
+                  class="form-field__verified"
+                  name="shield-checkmark-outline"
+                ></ion-icon>
+              </div>
+
+              <small class="form-field__help">
+                El correo no se puede modificar.
+              </small>
+            </div>
+          </section>
+
+          <section class="edit-profile-card">
+            <div class="edit-profile-card__heading">
+              <div>
+                <h2>Seguridad</h2>
+                <p>
+                  Modifica tu contraseña para mantener protegida tu cuenta.
+                </p>
+              </div>
+
+              <span class="edit-profile-card__icon">
+                <ion-icon name="key-outline"></ion-icon>
+              </span>
+            </div>
+
+            <div class="form-field">
+              <label for="currentPassword">Contraseña actual</label>
+              <div class="form-field__control">
+                <ion-icon name="key-outline"></ion-icon>
+                <input
+                  id="currentPassword"
+                  name="currentPassword"
+                  [type]="showCurrentPassword ? 'text' : 'password'"
+                  autocomplete="current-password"
+                  enterkeyhint="next"
+                  [(ngModel)]="currentPassword"
+                  (ngModelChange)="clearPasswordError()"
+                />
+                <button
+                  class="form-field__visibility"
+                  type="button"
+                  [attr.aria-label]="
+                    showCurrentPassword
+                      ? 'Ocultar contraseña actual'
+                      : 'Mostrar contraseña actual'
+                  "
+                  (click)="showCurrentPassword = !showCurrentPassword"
+                >
+                  <ion-icon
+                    [name]="showCurrentPassword ? 'eye-off-outline' : 'eye-outline'"
+                  ></ion-icon>
+                </button>
+              </div>
+
+              <small class="form-field__help">
+                Confirma tu contraseña actual antes de cambiarla.
+              </small>
+            </div>
+
+            <div class="form-field">
+              <label for="newPassword">Nueva contraseña</label>
+              <div class="form-field__control">
+                <ion-icon name="key-outline"></ion-icon>
+                <input
+                  id="newPassword"
+                  name="newPassword"
+                  [type]="showNewPassword ? 'text' : 'password'"
+                  autocomplete="new-password"
+                  enterkeyhint="next"
+                  minlength="8"
+                  [(ngModel)]="newPassword"
+                  (ngModelChange)="clearPasswordError()"
+                />
+                <button
+                  class="form-field__visibility"
+                  type="button"
+                  [attr.aria-label]="
+                    showNewPassword
+                      ? 'Ocultar nueva contraseña'
+                      : 'Mostrar nueva contraseña'
+                  "
+                  (click)="showNewPassword = !showNewPassword"
+                >
+                  <ion-icon
+                    [name]="showNewPassword ? 'eye-off-outline' : 'eye-outline'"
+                  ></ion-icon>
+                </button>
+              </div>
+            </div>
+
+            <div class="form-field">
+              <label for="confirmPassword">
+                Confirmar nueva contraseña
+              </label>
+              <div class="form-field__control">
+                <ion-icon name="key-outline"></ion-icon>
+                <input
+                  id="confirmPassword"
+                  name="confirmPassword"
+                  [type]="showConfirmPassword ? 'text' : 'password'"
+                  autocomplete="new-password"
+                  enterkeyhint="done"
+                  minlength="8"
+                  [(ngModel)]="confirmPassword"
+                  (ngModelChange)="clearPasswordError()"
+                />
+                <button
+                  class="form-field__visibility"
+                  type="button"
+                  [attr.aria-label]="
+                    showConfirmPassword
+                      ? 'Ocultar confirmación'
+                      : 'Mostrar confirmación'
+                  "
+                  (click)="showConfirmPassword = !showConfirmPassword"
+                >
+                  <ion-icon
+                    [name]="showConfirmPassword ? 'eye-off-outline' : 'eye-outline'"
+                  ></ion-icon>
+                </button>
+              </div>
+            </div>
+
+            @if (passwordError) {
+              <small class="form-field__error" role="alert">
+                {{ passwordError }}
+              </small>
+            }
+
+            <button
+              class="edit-profile-password-action"
+              type="button"
+              [disabled]="isChangingPassword"
+              (click)="changePassword()"
+            >
+              {{
+                isChangingPassword
+                  ? 'Actualizando...'
+                  : 'Cambiar contraseña'
+              }}
+            </button>
+          </section>
+
+          @if (generalError) {
+            <div
+              class="edit-profile-error"
+              role="alert"
+            >
+              {{ generalError }}
+            </div>
+          }
+
+          <div class="edit-profile-actions">
+            <button
+              class="edit-profile-actions__cancel"
+              type="button"
+              [disabled]="isSaving"
+              (click)="goBack()"
+            >
+              Cancelar
+            </button>
+
+            <button
+              class="edit-profile-actions__save"
+              type="submit"
+              [disabled]="isSaving"
+            >
+              <ion-icon
+                name="checkmark-circle-outline"
+              ></ion-icon>
+
+              {{
+                isSaving
+                  ? 'Guardando...'
+                  : 'Guardar cambios'
+              }}
+            </button>
+          </div>
+        </form>
+      }
+    </div>
+  </main>
 </ion-content>

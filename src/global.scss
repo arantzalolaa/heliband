@@ -83,6 +83,10 @@ ion-content {
 }
 
 ion-content::part(scroll) {
+  overflow-x: hidden;
+  overscroll-behavior-x: none;
+  overscroll-behavior-y: contain;
+  scroll-behavior: smooth;
   scrollbar-width: none;
 }
 
@@ -99,6 +103,17 @@ textarea {
 
 button {
   cursor: pointer;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+}
+
+button:not(:disabled):active,
+[role='button']:not([aria-disabled='true']):active {
+  opacity: 0.84;
+}
+
+button:disabled {
+  cursor: not-allowed;
 }
 
 img,
@@ -109,6 +124,18 @@ svg {
 
 a {
   color: inherit;
+}
+
+.heli-brand-logo--dark {
+  display: none !important;
+}
+
+body.heli-dark .heli-brand-logo--light {
+  display: none !important;
+}
+
+body.heli-dark .heli-brand-logo--dark {
+  display: block !important;
 }
 
 /* =========================================================
@@ -156,7 +183,7 @@ ion-tab-bar.heli-tabs {
   padding:
     6px
     8px
-    calc(env(safe-area-inset-bottom) + 6px);
+    calc(var(--heli-safe-area-bottom) + 6px);
 
   border-top: 1px solid var(--heli-border-light);
 
@@ -239,12 +266,137 @@ ion-alert {
   font-weight: 700 !important;
 }
 
+ion-alert.heli-profile-selector-alert {
+  --background: var(--heli-surface);
+  --color: var(--heli-text-primary);
+  --ion-overlay-background-color: var(--heli-surface);
+  --ion-text-color: var(--heli-text-primary);
+  --ion-color-primary: var(--heli-teal-500);
+  --ion-color-step-150: var(--heli-border-light);
+  --ion-color-step-550: var(--heli-border-strong);
+  --ion-color-step-850: var(--heli-text-primary);
+}
+
+ion-alert.heli-profile-selector-alert .alert-wrapper {
+  overflow: hidden;
+  color: var(--heli-text-primary);
+  background: var(--heli-surface) !important;
+  border: 1px solid var(--heli-border-light);
+}
+
+ion-alert.heli-profile-selector-alert .alert-sub-title,
+ion-alert.heli-profile-selector-alert .alert-radio-label {
+  color: var(--heli-text-secondary) !important;
+}
+
+ion-alert.heli-profile-selector-alert .alert-radio-group {
+  border-color: var(--heli-border-light) !important;
+}
+
+ion-alert.heli-profile-selector-alert .alert-radio-button {
+  color: var(--heli-text-primary);
+  background: var(--heli-surface);
+  border-bottom: 1px solid var(--heli-border-light);
+}
+
+ion-alert.heli-profile-selector-alert
+  .alert-radio-button:last-child {
+  border-bottom: 0;
+}
+
+ion-alert.heli-profile-selector-alert
+  [aria-checked='true']
+  .alert-radio-label {
+  color: var(--heli-teal-700) !important;
+  font-weight: 700;
+}
+
+ion-alert.heli-profile-selector-alert .alert-radio-icon {
+  border-color: var(--heli-border-strong) !important;
+}
+
+ion-alert.heli-profile-selector-alert
+  [aria-checked='true']
+  .alert-radio-icon {
+  border-color: var(--heli-teal-500) !important;
+}
+
+ion-alert.heli-profile-selector-alert .alert-radio-inner {
+  background-color: var(--heli-teal-500) !important;
+  border-color: var(--heli-teal-500) !important;
+}
+
+body.heli-dark ion-alert.heli-profile-selector-alert {
+  --background: #122033;
+  --color: #f4f7fb;
+  --ion-overlay-background-color: #122033;
+  --ion-background-color: #122033;
+  --ion-text-color: #f4f7fb;
+  --ion-color-primary: #3cc6d5;
+  --ion-color-step-150: #223248;
+  --ion-color-step-550: #3a506b;
+  --ion-color-step-850: #f4f7fb;
+
+  color-scheme: dark;
+}
+
+body.heli-dark
+  ion-alert.heli-profile-selector-alert
+  .alert-wrapper,
+body.heli-dark
+  ion-alert.heli-profile-selector-alert
+  .alert-radio-button {
+  color: #f4f7fb;
+  background: #122033 !important;
+}
+
+body.heli-dark
+  ion-alert.heli-profile-selector-alert
+  .alert-radio-label {
+  color: #c0cad7 !important;
+}
+
+body.heli-dark
+  ion-alert.heli-profile-selector-alert
+  [aria-checked='true']
+  .alert-radio-label,
+body.heli-dark
+  ion-alert.heli-profile-selector-alert
+  .alert-button {
+  color: #3cc6d5 !important;
+}
+
 /* =========================================================
    SPINNER
 ========================================================= */
 
 ion-spinner {
   color: var(--heli-teal-500);
+}
+
+/* Ancla real para overlays superiores: usa los insets que Capacitor 8
+   obtiene del sistema, incluso en WebViews Android sin soporte correcto de env(). */
+.heli-toast-safe-anchor {
+  position: fixed;
+  z-index: -1;
+  top: 0;
+  left: 0;
+  width: 1px;
+  height: calc(var(--heli-safe-area-top) + 6px);
+  visibility: hidden;
+  pointer-events: none;
+}
+
+/* Mensajes consistentes, siempre debajo de la barra del sistema. */
+ion-toast.heli-toast {
+  --border-radius: var(--heli-radius-md);
+  --box-shadow: var(--heli-shadow-lg);
+}
+
+ion-toast.heli-toast::part(button) {
+  min-width: 44px;
+  min-height: 44px;
+  margin-inline-end: 2px;
 }
 
 /* =========================================================
@@ -254,4 +406,19 @@ ion-spinner {
 ::selection {
   color: var(--heli-navy-900);
   background: rgba(0, 180, 200, 0.22);
+}
+
+.notice-list__empty,
+.application-list__empty {
+  margin: 0;
+  padding: 20px 16px;
+  color: var(--heli-text-secondary);
+  font-size: 11px;
+  line-height: 1.45;
+  text-align: center;
+}
+
+.apply-button:disabled {
+  cursor: wait;
+  opacity: 0.68;
 }
